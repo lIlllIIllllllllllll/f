@@ -1,0 +1,10 @@
+{
+    "display_name": "첫사랑 세트 (First Love)",
+    "loading_order": 45,
+    "js": "index.js",
+    "css": "style.css",
+    "author": "first-love",
+    "version": "0.1.0",
+    "auto_update": false,
+    "generate_interceptor": "firstLoveBeforeGen"
+}

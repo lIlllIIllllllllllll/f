@@ -1,0 +1,1199 @@
+@font-face { font-family: 'RIDIBatang'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/RIDIBatang.woff') format('woff'); font-weight: normal; font-display: swap; }
+@font-face { font-family: 'OngleipParkDahyeon'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2') format('woff2'); font-weight: normal; font-display: swap; }
+/* 첫사랑 세트 · four looks for one soft game UI.
+   Glass panels, no hard boxes: depth comes from blur and shadow, colour from one accent per look. */
+body {
+    --fl-glass: rgb(255, 250, 252); --fl-glass-2: rgba(255, 255, 255, .6);
+    --fl-ink: #3b2a33; --fl-dim: #8c7480; --fl-hair: rgba(214, 120, 152, .18);
+    --fl-acc: #ff5c8a; --fl-acc-2: #b18cff; --fl-tint: rgba(255, 92, 138, .12); --fl-on: #ffffff;
+    --fl-grad: linear-gradient(135deg, #ff7aa2 0%, #ff5c8a 45%, #c58bff 100%);
+    --fl-r: 20px; --fl-r-s: 14px;
+    --fl-font: 'Pretendard Variable', Pretendard, 'Gowun Dodum', system-ui, sans-serif;
+    --fl-title-font: 'Gowun Dodum', var(--fl-font);
+    --fl-shadow: 0 18px 50px rgba(150, 60, 95, .18), 0 2px 6px rgba(150, 60, 95, .08);
+    --fl-glow: 0 6px 18px rgba(255, 92, 138, .35);
+    --fl-phone-w: min(44vw, 420px);
+}
+body.fl-t-cozy {
+    --fl-glass: rgb(253, 247, 236); --fl-glass-2: rgba(255, 252, 245, .65);
+    --fl-ink: #43352a; --fl-dim: #8a7765; --fl-hair: rgba(140, 104, 70, .2);
+    --fl-acc: #6fa45a; --fl-acc-2: #e2a94a; --fl-tint: rgba(111, 164, 90, .14);
+    --fl-grad: linear-gradient(135deg, #8cc06f 0%, #6fa45a 55%, #e2a94a 100%);
+    --fl-title-font: 'Gaegu', 'Gowun Dodum', sans-serif;
+    --fl-shadow: 0 18px 50px rgba(92, 66, 40, .18), 0 2px 6px rgba(92, 66, 40, .08);
+    --fl-glow: 0 6px 18px rgba(111, 164, 90, .35);
+}
+body.fl-t-pixel {
+    --fl-glass: rgb(28, 24, 48); --fl-glass-2: rgba(255, 255, 255, .06);
+    --fl-ink: #f3efff; --fl-dim: #a9a1cf; --fl-hair: rgba(180, 160, 255, .22);
+    --fl-acc: #ffd166; --fl-acc-2: #7ee7ff; --fl-tint: rgba(255, 209, 102, .14); --fl-on: #221d3d;
+    --fl-grad: linear-gradient(135deg, #ffe08a 0%, #ffd166 50%, #ffb05a 100%);
+    --fl-r: 6px; --fl-r-s: 4px;
+    --fl-font: 'Galmuri11', 'Galmuri9', monospace; --fl-title-font: 'Galmuri11', monospace;
+    --fl-shadow: 0 0 0 2px rgba(180, 160, 255, .35), 0 18px 50px rgba(0, 0, 0, .45);
+    --fl-glow: 0 0 0 2px #ffd166, 0 0 16px rgba(255, 209, 102, .45);
+}
+/* 💬 cai: flat and quiet — one colour, no gradients or glow, round faces, bold names */
+body.fl-t-cai {
+    --fl-glass: rgb(255, 255, 255); --fl-glass-2: rgb(244, 245, 248);
+    --fl-ink: #1f2329; --fl-dim: #6b7280; --fl-hair: rgba(15, 23, 42, .09);
+    --fl-acc: #3d6df2; --fl-acc-2: #3d6df2; --fl-tint: rgba(61, 109, 242, .09); --fl-on: #ffffff;
+    --fl-grad: linear-gradient(#3d6df2, #3d6df2);
+    --fl-r: 14px; --fl-r-s: 10px;
+    --fl-title-font: var(--fl-font);
+    --fl-shadow: 0 8px 28px rgba(15, 23, 42, .1), 0 0 0 1px rgba(15, 23, 42, .06);
+    --fl-glow: none;
+}
+body.fl-t-mobile {
+    --fl-glass: rgb(250, 251, 255); --fl-glass-2: rgba(255, 255, 255, .7);
+    --fl-ink: #272a52; --fl-dim: #7a7ea8; --fl-hair: rgba(100, 120, 230, .16);
+    --fl-acc: #ff4f8b; --fl-acc-2: #4f7bff; --fl-tint: rgba(79, 123, 255, .12);
+    --fl-grad: linear-gradient(135deg, #ffb03b 0%, #ff4f8b 55%, #9b5cff 100%);
+    --fl-r: 24px; --fl-r-s: 16px;
+    --fl-title-font: 'Jua', var(--fl-font);
+    --fl-shadow: 0 18px 50px rgba(60, 80, 180, .18), 0 2px 6px rgba(60, 80, 180, .08);
+    --fl-glow: 0 6px 18px rgba(255, 79, 139, .4);
+}
+
+#fl-top, #fl-dock, #fl-sheet, #fl-phone { font-family: var(--fl-font); font-size: 14px; line-height: 1.5; color: var(--fl-ink); box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+#fl-top *, #fl-dock *, #fl-sheet *, #fl-phone * { box-sizing: border-box; }
+#fl-top[hidden], #fl-dock[hidden], #fl-sheet[hidden], #fl-phone[hidden] { display: none !important; }
+/* zero-weight selector, so every class below can still size its own buttons */
+:where(#fl-top, #fl-dock, #fl-sheet, #fl-phone, .fl-inline, #fl-ptools, #fl-banners, #fl-remote) button { font: inherit; color: var(--fl-ink); cursor: pointer; border: none; transition: background .15s, transform .1s, box-shadow .15s; }
+:where(#fl-top, #fl-dock, #fl-sheet, #fl-phone, .fl-inline, #fl-ptools) button:active { transform: scale(.96); }
+
+/* ── top line: where you are, and the four switches ── */
+#fl-top { display: flex; flex-direction: column; gap: 6px; margin: 6px 8px 0; padding: 6px 8px; border-radius: var(--fl-r); background: var(--fl-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--fl-shadow); }
+.fl-top-l { display: flex; flex-wrap: wrap; gap: 4px 12px; padding-left: 6px; font-weight: 600; }
+.fl-top-r { display: flex; flex-wrap: wrap; gap: 4px; }
+
+.fl-chip { min-height: 34px; padding: 0 12px; border-radius: 999px; background: var(--fl-glass-2); font-weight: 600; white-space: nowrap; }
+.fl-chip:hover { background: var(--fl-tint); }
+.fl-chip.on { background: var(--fl-grad); color: var(--fl-on) !important; box-shadow: var(--fl-glow); }
+.fl-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+body.fl-t-pixel .fl-chip { border-radius: var(--fl-r-s); }
+
+/* ── dock: a floating hotbar above the input ── */
+#fl-dock { display: flex; flex-direction: column; gap: 8px; width: auto; margin: 0 8px 6px; padding: 0; background: none; }
+.fl-bar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; padding: 5px; border-radius: var(--fl-r); background: var(--fl-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--fl-shadow); }
+.fl-btn { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 50px; padding: 4px 2px; border-radius: var(--fl-r-s); background: transparent; }
+.fl-btn i { font-style: normal; font-size: 21px; line-height: 1.15; transition: transform .15s; }
+.fl-btn span { font-size: 11px; font-weight: 700; color: var(--fl-dim); white-space: nowrap; }
+.fl-btn:hover { background: var(--fl-tint); }
+.fl-btn:hover i { transform: translateY(-2px); }
+.fl-btn.on { background: var(--fl-tint); }
+.fl-btn.on span { color: var(--fl-acc); }
+.fl-dot { position: absolute; top: 6px; right: calc(50% - 18px); width: 9px; height: 9px; border-radius: 50%; background: var(--fl-acc); box-shadow: 0 0 0 2px var(--fl-glass); animation: fl-pulse 1.3s ease-in-out infinite; }
+@keyframes fl-pulse { 50% { transform: scale(1.3); } }
+
+.fl-choices { display: flex; flex-direction: column; gap: 6px; }
+.fl-choice { min-height: 46px; padding: 10px 18px; border-radius: var(--fl-r); background: var(--fl-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--fl-shadow); font-weight: 600; text-align: center; }
+.fl-choice:hover { box-shadow: var(--fl-glow); }
+.fl-choice.world { background: var(--fl-grad); color: var(--fl-on) !important; box-shadow: var(--fl-glow); }
+.fl-notes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.fl-note, .fl-pop { min-height: 32px; padding: 0 14px; border-radius: 999px; background: var(--fl-glass); box-shadow: var(--fl-shadow); font-weight: 600; }
+.fl-pop { background: var(--fl-grad); color: var(--fl-on) !important; box-shadow: var(--fl-glow); animation: fl-bob 2s ease-in-out infinite; }
+@keyframes fl-bob { 50% { transform: translateY(-2px); } }
+.fl-wait, .fl-dim { color: var(--fl-dim); font-size: 13px; margin: 0; }
+.fl-wait { text-align: center; }
+
+/* ── sheet: one soft card for status, settings, shop, box, dice, the end ── */
+.fl-panel { background: var(--fl-glass) !important; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--fl-shadow); }
+#fl-sheet { position: fixed; left: 50%; top: 30dvh; transform: translateX(-50%); z-index: 3000; width: min(94vw, 440px); overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 0 20px 20px; border-radius: calc(var(--fl-r) + 4px); animation: fl-in .2s cubic-bezier(.2, .9, .3, 1.2); }
+@keyframes fl-in { from { opacity: 0; transform: translate(-50%, 14px) scale(.96); } }
+#fl-sheet h3 { position: sticky; top: 0; z-index: 1; margin: 0 -20px; padding: 18px 56px 8px 20px; background: var(--fl-glass); font-family: var(--fl-title-font); font-size: 19px; font-weight: 700; }
+#fl-sheet p { margin: 0; }
+.fl-x { width: 34px; height: 34px; border-radius: 50%; background: var(--fl-glass-2); color: var(--fl-dim) !important; font-size: 13px; }
+.fl-x:hover { background: var(--fl-tint); }
+.fl-x.on { background: var(--fl-tint); }
+#fl-sheet > .fl-x { position: sticky; top: 14px; flex: none; align-self: flex-end; margin: 14px -6px -48px 0; z-index: 2; }
+.fl-row { display: flex; align-items: center; gap: 12px; }
+.fl-row .fl-label { flex: none; width: 3.2em; }
+.fl-row .fl-chips { flex: 1; min-width: 0; }
+.fl-label { font-size: 12px; font-weight: 700; color: var(--fl-dim); }
+.fl-link { align-self: center; padding: 6px 12px; border-radius: 999px; background: transparent; color: var(--fl-acc) !important; font-weight: 700; }
+.fl-link:hover { background: var(--fl-tint); }
+.fl-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 50px; padding: 0 16px; border-radius: var(--fl-r-s); background: var(--fl-glass-2); text-align: left; font-weight: 600; }
+.fl-item:hover { background: var(--fl-tint); }
+.fl-item > span:last-child { font-weight: 700; color: var(--fl-acc); }
+.fl-plain { min-height: 44px; border-radius: var(--fl-r-s); background: var(--fl-glass-2); font-weight: 600; }
+.fl-main { min-height: 52px; border-radius: var(--fl-r-s); background: var(--fl-grad); color: var(--fl-on) !important; font-size: 16px; font-weight: 700; box-shadow: var(--fl-glow); }
+.fl-big { font-size: 52px; line-height: 1.3; text-align: center; }
+.fl-big.money { font-size: 32px; font-weight: 800; padding: 8px 0; background: var(--fl-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fl-center { text-align: center; }
+.fl-stat { display: grid; grid-template-columns: 6em 1fr 2.4em; gap: 10px; align-items: center; font-weight: 600; }
+.fl-stat b { text-align: right; }
+.fl-meter { height: 8px; border-radius: 999px; background: var(--fl-hair); overflow: hidden; }
+.fl-meter i { display: block; height: 100%; border-radius: 999px; background: var(--fl-grad); }
+body.fl-t-pixel .fl-meter, body.fl-t-pixel .fl-meter i { border-radius: 0; }
+body.fl-t-pixel .fl-meter i { background: repeating-linear-gradient(90deg, #ffd166 0 6px, transparent 6px 8px); }
+
+#fl-sheet.dark { --fl-glass: rgb(22, 18, 30); --fl-glass-2: rgba(255, 255, 255, .08); --fl-ink: #fff; --fl-dim: #b8b0c8; color: #fff; text-align: center; }
+#fl-sheet.dark .fl-over { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; }
+#fl-sheet.dark h3 { position: static; margin: 0; padding: 0; background: none; font-size: 28px; letter-spacing: .12em; }
+#fl-sheet.dark .fl-item { justify-content: center; }
+#fl-sheet.dark .fl-item:first-of-type { background: #fff; color: #16121e !important; }
+
+/* ── phone: beside the chat, about half the screen ── */
+/* SillyTavern gives <html> a transform, so fixed layers are measured from the top (a bottom anchor can land off screen on phones) */
+#fl-phone { position: fixed; top: calc(var(--topBarBlockSize, 40px) + 8px); right: 8px; height: calc(100dvh - var(--topBarBlockSize, 40px) - 16px); z-index: 2990; width: var(--fl-phone-w); display: flex; flex-direction: column; overflow: hidden; border-radius: calc(var(--fl-r) + 6px); animation: fl-slide .22s cubic-bezier(.2, .9, .3, 1.1); }
+@keyframes fl-slide { from { opacity: 0; transform: translateX(24px); } }
+body.fl-phone-open #sheld { left: 0; right: calc(var(--fl-phone-w) + 16px); margin-left: auto; margin-right: 0; width: min(var(--sheldWidth, 50vw), calc(100vw - var(--fl-phone-w) - 16px)); max-width: calc(100vw - var(--fl-phone-w) - 16px); }
+.fl-phead { display: flex; align-items: center; justify-content: space-between; padding: 12px 10px 8px 18px; font-family: var(--fl-title-font); font-size: 17px; }
+.fl-phead > span { display: flex; gap: 6px; }
+.fl-pbody { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 6px 14px 14px; }
+.fl-pbody p { margin: 0; }
+.fl-chips.who { flex: none; }
+.fl-thread { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+.fl-bub { align-self: flex-start; max-width: 80%; padding: 9px 14px; border-radius: 18px 18px 18px 6px; background: var(--fl-glass-2); box-shadow: 0 1px 2px rgba(0, 0, 0, .06); overflow-wrap: anywhere; }
+.fl-bub.me { align-self: flex-end; border-radius: 18px 18px 6px 18px; background: var(--fl-grad); color: var(--fl-on); }
+.fl-bub.call { font-style: italic; }
+.fl-call { margin: 0; align-self: center; padding: 4px 14px; border-radius: 999px; background: var(--fl-tint); font-weight: 700; color: var(--fl-acc); }
+.fl-log { display: flex; justify-content: space-between; gap: 10px; padding: 8px 2px; border-bottom: 1px solid var(--fl-hair); }
+.fl-send { display: flex; align-items: center; gap: 6px; margin: 0 10px 8px; padding: 5px; border-radius: 999px; background: var(--fl-glass-2); }
+.fl-send input { flex: 1; min-width: 0; min-height: 38px; padding: 0 8px; border: none !important; background: transparent !important; color: var(--fl-ink); font: inherit; outline: none; box-shadow: none !important; }
+.fl-send > button:last-child { width: 38px; height: 38px; border-radius: 50%; background: var(--fl-grad); color: var(--fl-on) !important; font-weight: 800; box-shadow: var(--fl-glow); }
+.fl-round { flex: none; width: 38px; height: 38px; border-radius: 50%; background: transparent; }
+.fl-round:hover { background: var(--fl-tint); }
+.fl-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 4px 8px 10px; }
+.fl-tabs button { display: flex; flex-direction: column; align-items: center; min-height: 48px; border-radius: var(--fl-r-s); background: transparent; font-size: 19px; }
+.fl-tabs button small { font-size: 10px; font-weight: 700; color: var(--fl-dim); }
+.fl-tabs button:hover { background: var(--fl-tint); }
+.fl-tabs button.on { background: var(--fl-tint); }
+.fl-tabs button.on small { color: var(--fl-acc); }
+
+/* ── 🌍 who is speaking: a soft name tag over their lines ── */
+#chat p.fl-say { position: relative; margin: 18px 0 10px; padding: 12px 14px 10px; border-radius: 4px var(--fl-r-s) var(--fl-r-s) var(--fl-r-s); background: var(--fl-tint); }
+#chat .fl-who { position: absolute; top: -11px; left: 10px; padding: 1px 10px; border-radius: 999px; background: var(--fl-grad); color: var(--fl-on); font-family: var(--fl-font); font-size: 12px; font-weight: 700; box-shadow: var(--fl-glow); }
+
+@media (max-width: 900px) {
+    #fl-phone { top: calc(46dvh - 6px); left: 6px; right: 6px; width: auto; height: 54dvh; }
+    body.fl-phone-open #sheld { right: 0; width: 100%; max-width: 100%; margin: 0 auto; }
+}
+
+/* 채팅 꾸밈 (off unless switched on): messages as soft cards in the theme's colours */
+body.fl-skin #chat .mes { margin: 8px 10px; padding: 12px 16px; border: none; border-radius: var(--fl-r); background: var(--fl-glass); box-shadow: 0 2px 10px rgba(0, 0, 0, .05); color: var(--fl-ink); }
+body.fl-skin #chat .mes[is_user="true"] { background: var(--fl-tint); }
+body.fl-skin #chat .mes .mes_text, body.fl-skin #chat .mes .name_text { color: var(--fl-ink); }
+
+/* ── ⚙️ settings page ── */
+.fl-pbody.settings { gap: 12px; padding: 4px 12px 16px; }
+.fl-card { display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: var(--fl-r); background: var(--fl-glass-2); box-shadow: 0 1px 3px rgba(0, 0, 0, .05); }
+.fl-card h4 { margin: 0; font-family: var(--fl-title-font); font-size: 15px; font-weight: 700; color: var(--fl-ink); }
+.fl-field { display: flex; flex-direction: column; gap: 6px; }
+.fl-desc { margin: 0; font-size: 12px; line-height: 1.45; color: var(--fl-dim); }
+.fl-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; padding: 3px; border-radius: var(--fl-r-s); background: var(--fl-hair); }
+.fl-seg.wrap { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fl-seg button { min-height: 36px; padding: 0 4px; border-radius: calc(var(--fl-r-s) - 3px); background: transparent; font-size: 13px; font-weight: 600; color: var(--fl-dim) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fl-seg button:hover { color: var(--fl-ink) !important; }
+.fl-seg button.on { background: var(--fl-glass); color: var(--fl-acc) !important; font-weight: 800; box-shadow: 0 1px 4px rgba(0, 0, 0, .1); }
+.fl-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.fl-line b { font-size: 14px; }
+.fl-tog { position: relative; flex: none; width: 48px; height: 28px; border-radius: 999px; background: var(--fl-hair) !important; }
+.fl-tog i { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); transition: left .18s; }
+.fl-tog.on { background: var(--fl-grad) !important; }
+.fl-tog.on i { left: 23px; }
+.fl-erow { display: flex; align-items: center; gap: 6px; }
+.fl-in { flex: 1; min-width: 0; min-height: 36px; padding: 0 10px; border: 1px solid var(--fl-hair) !important; border-radius: var(--fl-r-s); background: var(--fl-glass) !important; color: var(--fl-ink) !important; font: inherit; font-size: 13px; }
+.fl-in:focus { outline: 2px solid var(--fl-acc); outline-offset: -1px; }
+.fl-in.n { flex: none; width: 4.6em; text-align: right; }
+.fl-in.e { flex: none; width: 3.4em; text-align: center; }
+.fl-plain .fl-dim { font-size: 12px; }
+.fl-pre { max-height: 60vh; overflow: auto; margin: 0; padding: 10px; white-space: pre-wrap; text-align: left; font-size: 12px; line-height: 1.5; }
+
+/* ── 🎬 directions ── */
+.fl-count { position: absolute; top: 4px; right: calc(50% - 22px); min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: var(--fl-acc); color: var(--fl-on); font-size: 10px; font-weight: 800; line-height: 16px; text-align: center; }
+.fl-direct { display: flex; gap: 6px; margin: 0; }
+.fl-main.sm { min-height: 38px; padding: 0 16px; font-size: 14px; }
+.fl-notes-list { display: flex; flex-direction: column; gap: 6px; }
+.fl-note-row { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 10px; border-radius: var(--fl-r-s); background: var(--fl-glass-2); font-size: 13px; }
+.fl-note-row > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.fl-note-row .fl-x { flex: none; width: 28px; height: 28px; }
+.fl-tag { flex: none; padding: 1px 8px; border-radius: 999px; background: var(--fl-tint); color: var(--fl-acc); font-size: 11px; font-weight: 700; }
+
+
+/* ── HUD: the status that is always in sight ── */
+.fl-top-row { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; justify-content: space-between; }
+.fl-gauges { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 2px 2px; }
+.fl-g { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: var(--fl-glass-2); font-size: 12px; white-space: nowrap; }
+.fl-g small { font-size: 11px; font-weight: 700; color: var(--fl-dim); }
+.fl-g em { font-style: normal; font-weight: 800; }
+.fl-g.who em { color: var(--fl-acc); }
+.fl-gbar { display: block; width: 54px; height: 6px; border-radius: 999px; background: var(--fl-hair); overflow: hidden; }
+.fl-gbar b { display: block; height: 100%; border-radius: 999px; background: var(--fl-grad); }
+body.fl-t-pixel .fl-g, body.fl-t-pixel .fl-gbar, body.fl-t-pixel .fl-gbar b { border-radius: 2px; }
+#fl-dock { margin: 0 8px 6px; }
+
+/* ── 🧹 clean mode: only in First Love chats ── */
+body.fl-clean #qr--bar, body.fl-clean #ddk_bar, body.fl-clean .gcost-badge { display: none !important; }
+
+.fl-num { display: flex; align-items: center; gap: 6px; }
+.fl-num button { flex: none; width: 36px; height: 36px; border-radius: var(--fl-r-s); background: var(--fl-hair); font-size: 18px; font-weight: 700; }
+.fl-num .fl-in { flex: none; width: 6em; text-align: center; }
+.fl-num .fl-desc { flex: 1; }
+
+/* ── roomier: the HUD and the hotbar lose their boxes and breathe ── */
+#fl-top { margin: 4px 14px 0; padding: 10px 4px 6px; background: transparent !important; box-shadow: none !important; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 1px solid var(--fl-hair); border-radius: 0; gap: 8px; }
+.fl-top-l { gap: 4px 16px; padding-left: 0; font-size: 13px; }
+.fl-gauges { gap: 6px 14px; padding: 0; }
+.fl-g { padding: 0; background: transparent; gap: 7px; }
+.fl-gbar { width: 64px; height: 5px; }
+#fl-dock { margin: 2px 12px 8px; }
+#fl-dock .fl-bar { gap: 4px; padding: 2px 0; background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+#fl-dock .fl-btn { min-height: 54px; }
+#fl-dock .fl-btn i { font-size: 22px; }
+
+/* ── under the newest reply: an incoming text, then the choices ── */
+.fl-inline { display: flex; flex-direction: column; gap: 8px; margin: 16px 0 6px; font-family: var(--fl-font); }
+.fl-inline .fl-choices { gap: 8px; }
+.fl-inline .fl-choice { min-height: 42px; padding: 9px 16px; border: 1px solid var(--fl-hair) !important; border-radius: var(--fl-r-s); background: var(--fl-glass) !important; box-shadow: none; text-align: left; font-size: 14px; font-weight: 600; color: var(--fl-ink) !important; cursor: pointer; }
+.fl-inline .fl-choice:hover { border-color: var(--fl-acc) !important; background: var(--fl-tint) !important; }
+.fl-inline .fl-choice.world { background: transparent !important; border-style: dashed !important; color: var(--fl-acc) !important; box-shadow: none; }
+.fl-inline .fl-wait { text-align: left; }
+.fl-text { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: none; border-radius: var(--fl-r); background: var(--fl-glass) !important; box-shadow: var(--fl-shadow); text-align: left; cursor: pointer; color: var(--fl-ink) !important; font: inherit; animation: fl-in-text .35s cubic-bezier(.2, .9, .3, 1.2); }
+@keyframes fl-in-text { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+.fl-text i { font-style: normal; font-size: 22px; }
+.fl-text span { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 14px; line-height: 1.45; }
+.fl-text b { font-size: 12px; color: var(--fl-acc); }
+.fl-text em { flex: none; padding: 4px 12px; border-radius: 999px; background: var(--fl-grad); color: var(--fl-on); font-style: normal; font-size: 12px; font-weight: 700; }
+.fl-read { align-self: flex-end; margin-top: -2px; font-size: 11px; color: var(--fl-dim); }
+
+/* ── 🎲 the roll: a small pop, no window ── */
+#fl-roll { position: fixed; left: 50%; top: calc(100dvh - 210px); z-index: 3001; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-radius: 999px; background: var(--fl-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: var(--fl-shadow); font-family: var(--fl-font); color: var(--fl-ink); animation: fl-pop-in .25s cubic-bezier(.2, .9, .3, 1.4); pointer-events: none; }
+#fl-roll[hidden] { display: none; }
+@keyframes fl-pop-in { from { opacity: 0; transform: translate(-50%, 10px) scale(.8); } }
+#fl-roll i { font-style: normal; font-size: 30px; display: inline-block; }
+#fl-roll b { min-width: 1.4em; font-size: 28px; font-weight: 800; text-align: center; background: var(--fl-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#fl-roll span { font-size: 14px; font-weight: 600; }
+#fl-roll em { font-style: normal; font-weight: 800; color: var(--fl-acc); }
+#fl-roll.rolling i { animation: fl-tumble .65s linear; }
+@keyframes fl-tumble { 0% { transform: rotate(0) translateY(0); } 30% { transform: rotate(200deg) translateY(-10px); } 60% { transform: rotate(420deg) translateY(0); } 100% { transform: rotate(720deg); } }
+#fl-roll.landed b { animation: fl-land .3s cubic-bezier(.2, .9, .3, 1.6); }
+@keyframes fl-land { from { transform: scale(1.8); } }
+#fl-roll.crit { box-shadow: var(--fl-glow), 0 0 0 3px var(--fl-acc); }
+#fl-roll.fumble { filter: saturate(.4); }
+
+.fl-own { display: flex; gap: 6px; margin: 0; padding: 4px 4px 4px 14px; border: 1px solid var(--fl-hair); border-radius: var(--fl-r-s); background: var(--fl-glass); }
+.fl-own:focus-within { border-color: var(--fl-acc); }
+.fl-own input { flex: 1; min-width: 0; min-height: 34px; border: none !important; background: transparent !important; box-shadow: none !important; outline: none; color: var(--fl-ink) !important; font: inherit; font-size: 14px; }
+.fl-own button { flex: none; width: 34px; height: 34px; border: none; border-radius: 50%; background: var(--fl-grad); color: var(--fl-on) !important; font-weight: 800; cursor: pointer; }
+
+/* my own character's lines sit on the right, like messages I sent */
+#chat p.fl-say.me { width: fit-content; max-width: 86%; margin-left: auto; border-radius: var(--fl-r-s) 4px var(--fl-r-s) var(--fl-r-s); background: color-mix(in srgb, var(--fl-acc-2) 12%, transparent); }
+#chat p.fl-say.me .fl-who { left: auto; right: 10px; background: var(--fl-glass); color: var(--fl-acc) !important; box-shadow: 0 1px 4px rgba(0, 0, 0, .1); }
+
+/* 🖼 faces beside spoken blocks */
+#chat p.fl-say.has-face { margin-left: 56px; }
+#chat p.fl-say.me.has-face { margin-left: auto; margin-right: 56px; }
+#chat .fl-face { position: absolute; top: -6px; left: -56px; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--fl-glass); box-shadow: 0 2px 8px rgba(0, 0, 0, .12); font-size: 22px; line-height: 1; }
+#chat p.fl-say.me .fl-face { left: auto; right: -56px; }
+#chat .fl-face img { width: 100%; height: 100%; object-fit: cover; }
+#chat .fl-face.sprite img { object-position: 50% 8%; transform: scale(1.6); transform-origin: 50% 10%; }
+body.fl-t-pixel #chat .fl-face { border-radius: 6px; }
+#chat .mes_text > p { cursor: text; }
+
+/* ── 📳 notifications sliding down from the top ── */
+#fl-banners { position: fixed; top: calc(var(--topBarBlockSize, 40px) + 10px); left: 50%; transform: translateX(-50%); z-index: 3002; width: min(92vw, 380px); display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.fl-banner { pointer-events: auto; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: none; border-radius: 20px; background: rgba(255, 255, 255, .92); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); box-shadow: 0 10px 30px rgba(0, 0, 0, .16); text-align: left; cursor: pointer; font-family: var(--fl-font); color: #1d1d22 !important; animation: fl-drop .45s cubic-bezier(.2, .9, .3, 1.25); transition: transform .35s, opacity .35s; }
+.fl-banner.out { transform: translateY(-120%); opacity: 0; }
+@keyframes fl-drop { from { transform: translateY(-140%); opacity: 0; } }
+.fl-banner i { flex: none; width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; background: var(--fl-grad); font-style: normal; font-size: 21px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
+.fl-banner span { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.fl-banner small { font-size: 11px; font-weight: 600; color: #8a8a93; text-transform: uppercase; letter-spacing: .03em; }
+.fl-banner b { font-size: 14px; }
+.fl-banner em { font-style: normal; font-size: 13px; color: #3a3a42; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+body.fl-t-pixel .fl-banner { border-radius: 6px; background: rgba(28, 24, 48, .95); color: #f3efff !important; }
+body.fl-t-pixel .fl-banner em { color: #d8d2f0; }
+
+/* 🔔 the alerts tab */
+.fl-alert { display: flex; gap: 12px; padding: 10px 4px; border-bottom: 1px solid var(--fl-hair); }
+.fl-alert i { flex: none; width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: var(--fl-tint); font-style: normal; font-size: 18px; }
+.fl-alert span { display: flex; flex-direction: column; font-size: 13px; line-height: 1.4; }
+.fl-alert small { font-size: 11px; color: var(--fl-dim); }
+
+/* 💬 messenger: list, thread, attachments */
+.fl-phead b { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.fl-back { width: 30px; height: 30px; border-radius: 50%; background: transparent; font-size: 22px; line-height: 1; }
+.fl-back:hover { background: var(--fl-tint); }
+.fl-av { flex: none !important; aspect-ratio: 1; display: inline-grid; place-items: center; border-radius: 50%; overflow: hidden; background: linear-gradient(145deg, var(--fl-glass-2), var(--fl-tint)); box-shadow: 0 0 0 2px var(--fl-glass), 0 0 0 3px var(--fl-tint); line-height: 1; }
+.fl-av img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.fl-tname { display: flex; flex-direction: column; min-width: 0; cursor: pointer; line-height: 1.15; }
+.fl-tname small { font-weight: 500; opacity: .6; font-size: 11px; }
+.fl-list { display: flex; flex-direction: column; }
+.fl-row-chat { display: flex; align-items: center; gap: 12px; padding: 9px 8px; border-radius: 14px; background: transparent; text-align: left; }
+.fl-row-chat:hover { background: var(--fl-tint); }
+.fl-row-chat > span:not(.fl-av) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.fl-row-chat small { opacity: .65; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fl-row-chat em { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; font-style: normal; font-size: 11px; opacity: .8; }
+.fl-row-chat em i, .fl-meta b { font-style: normal; min-width: 18px; padding: 0 5px; border-radius: 999px; background: var(--fl-acc); color: var(--fl-on); font-size: 11px; font-weight: 800; text-align: center; }
+.fl-meta b { background: none; color: var(--fl-acc); padding: 0; min-width: 0; }
+.fl-msg { display: flex; align-items: flex-end; gap: 5px; }
+.fl-msg.me { flex-direction: row-reverse; }
+.fl-msg .fl-bub { text-align: left; font: inherit; color: inherit; border: none; cursor: pointer; }
+.fl-msg .fl-bub.me { color: var(--fl-on); }
+.fl-meta { flex: none; display: flex; flex-direction: column; align-items: inherit; font-size: 10px; opacity: .6; white-space: nowrap; }
+.fl-msg.me .fl-meta { align-items: flex-end; }
+.fl-day { align-self: center; margin: 6px 0; padding: 2px 10px; border-radius: 999px; background: var(--fl-tint); font-size: 11px; opacity: .8; }
+.fl-bub.att { padding: 6px; }
+.fl-card-att { display: flex; align-items: center; gap: 8px; min-width: 150px; padding: 6px 8px; border-radius: 12px; background: rgba(255, 255, 255, .35); }
+.fl-card-att > i { font-style: normal; font-size: 22px; }
+.fl-card-att > span { display: flex; flex-direction: column; min-width: 0; }
+.fl-card-att small { font-size: 10px; opacity: .7; }
+.fl-bub-tools { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin: 2px 0 6px; }
+.fl-bub-tools button, #fl-ptools button { padding: 4px 9px; border-radius: 999px; background: var(--fl-glass-2); font-size: 12px; }
+.fl-bub-tools button:hover, #fl-ptools button:hover { background: var(--fl-tint); }
+.fl-bub.typing { display: inline-flex; gap: 4px; padding: 12px 14px; cursor: default; }
+.fl-bub.typing i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .4; animation: fl-dot 1s infinite; }
+.fl-bub.typing i:nth-child(2) { animation-delay: .15s; } .fl-bub.typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes fl-dot { 50% { opacity: 1; transform: translateY(-2px); } }
+.fl-attach { display: flex; justify-content: space-around; margin: 0 10px 6px; padding: 6px; border-radius: 16px; background: var(--fl-glass-2); }
+.fl-attach button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 8px; border-radius: 12px; background: transparent; font-size: 20px; }
+.fl-attach button:hover { background: var(--fl-tint); }
+.fl-attach small { font-size: 10px; }
+.fl-round.on { background: var(--fl-tint); }
+.fl-round.on[data-act="attach"] { transform: rotate(45deg); }
+#fl-ptools { position: fixed; z-index: 3000; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--fl-glass, rgba(255,255,255,.9)); box-shadow: 0 4px 16px rgba(0, 0, 0, .15); backdrop-filter: blur(10px); }
+#fl-ptools[hidden] { display: none; }
+
+.fl-again { padding: 0; background: none; border: none; color: inherit; font: inherit; font-size: 10px; cursor: pointer; text-decoration: underline dotted; }
+
+/* 👛 wallet · 💞 relations · 🎒 bag */
+.fl-wcard { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 18px 18px 16px; border-radius: calc(var(--fl-r) + 2px); background: var(--fl-grad); color: var(--fl-on); box-shadow: var(--fl-glow); }
+.fl-wcard small { font-size: 12px; opacity: .85; }
+.fl-wcard b { font-size: 28px; font-weight: 800; letter-spacing: -.5px; }
+.fl-wcard span { position: absolute; top: 14px; right: 16px; font-size: 11px; opacity: .85; }
+.fl-log span { display: flex; flex-direction: column; min-width: 0; }
+.fl-log span small { font-size: 10px; color: var(--fl-dim); }
+.fl-log b.in { color: var(--fl-acc); } .fl-log b.out { color: var(--fl-dim); }
+.fl-rel { display: flex; gap: 10px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--fl-hair); }
+.fl-rel > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.fl-rel-top { display: flex; align-items: baseline; gap: 6px; }
+.fl-rel-top b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fl-rel-top small { font-size: 10px; color: var(--fl-dim); white-space: nowrap; }
+.fl-rel-top em { margin-left: auto; font-style: normal; font-weight: 800; color: var(--fl-acc); }
+.fl-rel-sub { font-size: 11px; color: var(--fl-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fl-rel-sub .up { color: var(--fl-acc); font-weight: 700; } .fl-rel-sub .down { color: #6b7fd7; font-weight: 700; }
+.fl-wear { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: var(--fl-r-s); background: var(--fl-glass-2); }
+.fl-wear i { font-style: normal; font-size: 22px; }
+.fl-wear span { display: flex; flex-direction: column; min-width: 0; }
+.fl-wear small { font-size: 10px; color: var(--fl-dim); }
+.fl-bag { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.fl-tile { position: relative; display: grid; place-items: center; min-height: 64px; padding: 8px; border-radius: var(--fl-r-s); background: var(--fl-glass-2); font-size: 12px; font-weight: 600; text-align: center; line-height: 1.3; word-break: keep-all; }
+.fl-tile:hover { background: var(--fl-tint); }
+.fl-tile i { position: absolute; top: 4px; right: 6px; font-style: normal; font-size: 10px; color: var(--fl-acc); font-weight: 800; }
+.fl-msg .fl-av, .fl-av-gap { flex: none; width: 30px; align-self: flex-start; }
+.fl-msg.head { margin-top: 4px; }
+.fl-msg.me + .fl-msg:not(.me), .fl-msg:not(.me) + .fl-msg.me { margin-top: 6px; }
+.fl-off { opacity: .45; }
+.fl-kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; padding: 10px 12px; border-radius: var(--fl-r-s); background: var(--fl-glass-2); font-size: 13px; }
+.fl-kv span { color: var(--fl-dim); white-space: nowrap; }
+.fl-kv b { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.fl-chip.sm { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; font-size: 12px; cursor: default; }
+.fl-tabs button { position: relative; }
+.fl-choice .fl-n { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 8px; border-radius: 50%; background: var(--fl-tint); color: var(--fl-acc); font-style: normal; font-size: 11px; font-weight: 800; vertical-align: 1px; }
+.fl-inline .fl-choice:hover .fl-n { background: var(--fl-grad); color: var(--fl-on); }
+button.fl-alert { width: 100%; background: transparent; text-align: left; align-items: center; }
+button.fl-alert:hover { background: var(--fl-tint); }
+.fl-alert em { margin-left: auto; flex: none; font-style: normal; font-size: 11px; font-weight: 700; color: var(--fl-acc); }
+.fl-callbar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: var(--fl-r-s); background: var(--fl-grad); color: var(--fl-on); font-weight: 700; font-size: 13px; box-shadow: var(--fl-glow); }
+.fl-callbar button { padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .25); color: var(--fl-on); font-size: 12px; }
+@media (max-width: 600px) {   /* phones: smaller faces, so the words keep their width */
+    #chat p.fl-say.has-face { margin-left: 40px; }
+    #chat p.fl-say.me.has-face { margin-left: auto; margin-right: 40px; max-width: 92%; }
+    #chat .fl-face { left: -40px; width: 32px; height: 32px; font-size: 16px; top: -2px; }
+    #chat p.fl-say.me .fl-face { right: -40px; }
+}
+.fl-item.poor { opacity: .5; }
+.fl-item small { font-weight: 500; color: var(--fl-dim); font-size: 11px; }
+#fl-top [data-act="status"] { cursor: pointer; }
+.fl-ff { padding: 3px 10px; border-radius: 999px; background: var(--fl-tint); color: var(--fl-acc); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.fl-ff.on { background: var(--fl-grad); color: var(--fl-on); }
+/* keyboard users can see where they are */
+:where(#fl-top, #fl-dock, #fl-sheet, #fl-phone, .fl-inline, #fl-ptools, #fl-banners) :is(button, input, select, textarea):focus-visible { outline: 2px solid var(--fl-acc); outline-offset: 2px; }
+
+/* ---------- 📱 messenger: one by one, picking, undo, calls (2026-12-11) ---------- */
+.fl-msg.fl-fresh { animation: fl-msg-in .32s cubic-bezier(.2, .9, .3, 1.2) both; }
+.fl-msg.me.fl-fresh { animation-name: fl-msg-in-me; }
+@keyframes fl-msg-in { 0% { opacity: 0; max-height: 0; transform: translateY(10px) scale(.94); } 1% { max-height: 600px; } 100% { opacity: 1; max-height: 600px; transform: none; } }
+@keyframes fl-msg-in-me { 0% { opacity: 0; max-height: 0; transform: translateX(14px); } 1% { max-height: 600px; } 100% { opacity: 1; max-height: 600px; transform: none; } }
+.fl-ghost { animation: fl-ghost linear forwards; overflow: hidden; }
+@keyframes fl-ghost { 0%, 96% { opacity: 1; max-height: 50px; } 100% { opacity: 0; max-height: 0; } }
+.fl-bub.big { background: none !important; box-shadow: none; padding: 0 2px; font-size: 40px; line-height: 1.15; }
+.fl-bub { position: relative; }
+.fl-react { position: absolute; bottom: -9px; right: -6px; font-style: normal; font-size: 13px; line-height: 1; padding: 2px 3px; border-radius: 999px; background: var(--fl-glass); box-shadow: 0 1px 4px rgba(0, 0, 0, .15); animation: fl-react .4s cubic-bezier(.2, 1.4, .4, 1); }
+.fl-msg.me .fl-react { right: auto; left: -6px; }
+@keyframes fl-react { from { transform: scale(0); } }
+.fl-msg:has(.fl-react) { margin-bottom: 6px; }
+.fl-unsent { font-style: italic; opacity: .6; font-size: .92em; }
+.fl-card-att.voice .fl-wave { display: flex; gap: 2px; align-items: center; height: 16px; margin: 2px 0 4px; }
+.fl-card-att.voice .fl-wave b { width: 3px; border-radius: 2px; background: currentColor; opacity: .55; height: 40%; }
+.fl-card-att.voice .fl-wave b:nth-child(2n) { height: 90%; } .fl-card-att.voice .fl-wave b:nth-child(3n) { height: 65%; }
+/* 📅 a meetup card: the time in bold, two small answers under it */
+.fl-card-att.meet b { font-size: 14px; }
+.fl-card-att.meet.off b { text-decoration: line-through; opacity: .6; }
+.fl-meet-btns { display: flex; gap: 6px; margin-top: 6px; font-style: normal; }
+.fl-meet-btns > span { padding: 3px 10px; border-radius: 999px; font-size: 11.5px; background: rgba(255, 255, 255, .7); color: inherit; cursor: pointer; }
+.fl-meet-btns > span:first-child { background: var(--fl-acc, #ff5c8a); color: var(--fl-on, #fff); }
+.fl-meet-btns > span[data-k="off"] { background: rgba(0, 0, 0, .08); color: inherit; }
+.fl-calllog { align-self: center; margin: 4px 0; padding: 4px 12px; border-radius: 999px; background: var(--fl-tint); font-size: 12px; opacity: .85; }
+/* picking: a tick in front of each text; the input row becomes one row of actions */
+.fl-check { flex: none; align-self: center; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--fl-hair); display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 800; color: var(--fl-on); }
+.fl-msg.picked .fl-check { background: var(--fl-acc); border-color: var(--fl-acc); }
+.fl-msg.picked .fl-bub { outline: 2px solid var(--fl-acc); outline-offset: 1px; }
+.fl-thread.picking .fl-bub { user-select: none; }
+.fl-selbar, .fl-undo { display: flex; align-items: center; gap: 6px; margin: 0 10px 8px; padding: 5px; border-radius: 999px; background: var(--fl-glass-2); }
+.fl-selbar button, .fl-undo button { min-height: 38px; padding: 0 14px; border-radius: 999px; background: var(--fl-glass); font-weight: 700; font-size: 13px; }
+.fl-selbar .del { flex: 1; background: #ff5a6e; color: #fff !important; }
+.fl-selbar .del[disabled] { opacity: .45; cursor: default; }
+.fl-undo { padding-left: 16px; justify-content: space-between; font-size: 13px; animation: fl-in-text .25s; }
+.fl-undo button { color: var(--fl-acc) !important; }
+.fl-room-menu { display: flex; flex-wrap: wrap; gap: 4px; margin: -2px 6px 6px 66px; }
+.fl-room-menu button { padding: 5px 10px; border-radius: 999px; background: var(--fl-glass-2); font-size: 12px; }
+.fl-row-chat.unread b, .fl-row-chat.unread small { font-weight: 800; opacity: 1; }
+.fl-hint { margin: 8px 0 0; text-align: center; font-size: 11px; color: var(--fl-dim); }
+.fl-own.text { border-style: dashed; border-color: var(--fl-acc); }
+/* ---------- the other apps: a little life ---------- */
+.fl-top-l > span:first-child.tick { animation: fl-tick .35s; display: inline-block; }
+@keyframes fl-tick { 40% { transform: scale(1.15); color: var(--fl-acc); } }
+#fl-top { position: relative; }
+.fl-float { position: absolute; right: 18px; top: 50%; font-style: normal; font-weight: 800; font-size: 14px; pointer-events: none; animation: fl-float 1.6s ease-out forwards; }
+.fl-float.up { color: #2fae66; } .fl-float.down { color: #ff5a6e; }
+@keyframes fl-float { from { opacity: 0; transform: translateY(8px); } 15% { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-22px); } }
+.fl-new { position: absolute; top: 4px; right: 4px; padding: 1px 5px; border-radius: 999px; background: var(--fl-acc); color: var(--fl-on); font-size: 9px; font-weight: 800; font-style: normal; animation: fl-pulse 1.2s 2; }
+.fl-tile.fresh { animation: fl-react .45s cubic-bezier(.2, 1.4, .4, 1); }
+.fl-wear.here i { animation: fl-pin 1.6s ease-in-out infinite; display: inline-block; }
+@keyframes fl-pin { 50% { transform: translateY(-4px); } }
+.fl-big.flip { animation: fl-flip .55s ease-out; }
+@keyframes fl-flip { from { transform: rotateY(180deg) scale(.7); opacity: 0; } }
+.fl-rel.up .fl-av { animation: fl-react .5s cubic-bezier(.2, 1.4, .4, 1) 2; }
+.fl-rel.up .fl-rel-top em::after { content: ' 💖'; }
+.fl-rel.down .fl-rel-top em::after { content: ' 💔'; }
+.fl-label.day { margin-top: 10px; }
+.fl-alert-clear { display: block; margin: 0 0 6px auto; padding: 4px 10px; border-radius: 999px; background: var(--fl-glass-2); font-size: 12px; }
+@media (prefers-reduced-motion: reduce) {
+    .fl-msg.fl-fresh, .fl-ghost, .fl-react, .fl-float, .fl-new, .fl-tile.fresh, .fl-wear.here i, .fl-big.flip, .fl-rel.up .fl-av, .fl-top-l > span.tick { animation: none !important; }
+    .fl-ghost { display: none; }
+}
+
+/* ---------- 2026-12-11 · 2: cai, ringing, relations, the bag, messenger mode, novel view ---------- */
+body.fl-t-cai .fl-av { background: var(--fl-glass-2); box-shadow: none; }
+body.fl-t-cai .fl-bub.me { box-shadow: none; }
+.fl-ring { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding: 10px 12px; border-radius: var(--fl-r); background: var(--fl-glass-2); box-shadow: 0 0 0 2px var(--fl-acc); animation: fl-ring 1.2s ease-in-out infinite; }
+.fl-ring > span { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.fl-ring small { font-size: 11px; color: var(--fl-dim); }
+.fl-ring button { flex: none; width: 44px; height: 44px; border-radius: 50%; font-size: 20px; }
+.fl-ring .no { background: #ff5a6e; } .fl-ring .yes { background: #2fae66; }
+@keyframes fl-ring { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--fl-acc) 35%, transparent); } }
+button.fl-rel { width: 100%; background: transparent; text-align: left; border-radius: 0; }
+button.fl-rel:hover, button.fl-rel.open { background: var(--fl-tint); }
+.fl-rel-more { display: flex; flex-direction: column; gap: 4px; padding: 6px 8px 10px 54px; font-size: 12px; border-bottom: 1px solid var(--fl-hair); animation: fl-in-text .2s; }
+.fl-rel-more p { margin: 0; } .fl-rel-more .up { color: var(--fl-acc); font-weight: 700; } .fl-rel-more .down { color: #6b7fd7; font-weight: 700; }
+.fl-rel-more .fl-plain { margin-top: 4px; min-height: 36px; }
+.fl-tile.on { box-shadow: 0 0 0 2px var(--fl-acc); }
+.fl-bag-menu { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; animation: fl-in-text .2s; }
+.fl-bag-menu > .fl-plain { flex: 1; }
+.fl-bag-menu .fl-row { flex-wrap: wrap; gap: 6px; }
+/* 📱 messenger mode: the chat itself as a conversation */
+#chat .fl-mbox { display: flex; flex-direction: column; gap: 4px; }
+#chat .fl-mbox .fl-bub { cursor: default; font-size: 15px; line-height: 1.5; }
+#chat .fl-mbox .fl-bub.me { color: var(--fl-on); }
+#chat .fl-mbox .fl-bub.big { font-size: 40px; }
+#chat .fl-narr { align-self: center; max-width: 85%; margin: 4px 0; font-size: 12px; text-align: center; opacity: .65; }
+#chat .fl-narr em, #chat .fl-narr i { font-style: normal; }
+body.fl-msgr #chat .mes[is_user="true"] .mes_block { align-items: flex-end; }
+body.fl-msgr #chat .mes[is_user="true"] .fl-mbox { align-items: flex-end; }
+/* 📖 novel view (full impersonation) */
+body.fl-novel #chat .mes_text { line-height: calc(var(--fl-chat-line, 1.8) + .15); }
+body.fl-novel #chat .mes_text p { margin-bottom: .9em; }
+#chat .fl-q { color: color-mix(in srgb, var(--fl-acc) 70%, var(--SmartThemeBodyColor, #333)); }
+body.fl-t-pixel #chat .fl-q { color: var(--fl-acc); }
+@media (prefers-reduced-motion: reduce) { .fl-ring, .fl-rel-more, .fl-bag-menu { animation: none !important; } }
+/* ↩ a reply with a quote */
+.fl-quote { display: flex; flex-direction: column; margin: -2px -4px 6px; padding: 4px 8px; border-left: 3px solid currentColor; border-radius: 6px; background: rgba(0, 0, 0, .06); font-size: 12px; opacity: .8; }
+.fl-quote small { font-weight: 700; font-size: 11px; }
+.fl-bub.me .fl-quote { background: rgba(255, 255, 255, .18); }
+.fl-quoting { display: flex; align-items: center; gap: 8px; margin: 0 14px 6px; padding: 6px 6px 6px 12px; border-left: 3px solid var(--fl-acc); border-radius: 8px; background: var(--fl-glass-2); font-size: 12px; }
+.fl-quoting span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fl-quoting .fl-x, .fl-quoting button { width: 26px; height: 26px; border-radius: 50%; background: transparent; }
+/* 🖼 an expression picture shows whole (portrait), not cropped into a circle */
+#chat p.fl-say:has(.fl-face.sprite) { margin-left: 86px; min-height: 96px; }
+#chat p.fl-say.me:has(.fl-face.sprite) { margin-left: auto; margin-right: 86px; }
+#chat .fl-face.sprite { left: -86px; top: -4px; width: 72px; height: 108px; border-radius: 12px; background: transparent; box-shadow: none; }
+#chat p.fl-say.me .fl-face.sprite { left: auto; right: -86px; }
+#chat .fl-face.sprite img { object-fit: contain; object-position: 50% 0; transform: none; }
+@media (max-width: 1000px) {
+    #chat p.fl-say:has(.fl-face.sprite) { margin-left: 58px; min-height: 72px; }
+    #chat p.fl-say.me:has(.fl-face.sprite) { margin-left: auto; margin-right: 58px; }
+    #chat .fl-face.sprite { left: -58px; width: 50px; height: 75px; }
+    #chat p.fl-say.me .fl-face.sprite { right: -58px; }
+}
+/* 💬 one card for a text exchange under the reply */
+.fl-tcard { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: var(--fl-r); background: var(--fl-glass); box-shadow: var(--fl-shadow); animation: fl-in-text .35s cubic-bezier(.2, .9, .3, 1.2); }
+.fl-tcard-head { display: flex; align-items: center; gap: 10px; padding: 2px 4px; background: transparent !important; text-align: left; color: var(--fl-ink) !important; }
+.fl-tcard-head i { font-style: normal; font-size: 20px; }
+.fl-tcard-head span { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 14px; line-height: 1.45; }
+.fl-tcard-head b { font-size: 12px; color: var(--fl-acc); }
+.fl-tcard-head small { color: var(--fl-dim); }
+.fl-tcard-head em { flex: none; font-style: normal; font-size: 12px; color: var(--fl-dim); }
+.fl-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 2px; }
+.fl-inline .fl-qr, .fl-qr { padding: 7px 12px; border: 1px solid var(--fl-hair) !important; border-radius: 999px; background: var(--fl-glass-2) !important; color: var(--fl-ink) !important; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; }
+.fl-qr:hover { border-color: var(--fl-acc) !important; background: var(--fl-tint) !important; }
+.fl-tcard .fl-own.text { border-style: solid; border-color: var(--fl-hair); background: var(--fl-glass-2); }
+.fl-tcard .fl-own.text:focus-within { border-color: var(--fl-acc); }
+@media (prefers-reduced-motion: reduce) { .fl-tcard { animation: none; } }
+/* ⋯ SillyTavern's 「문서」 chat look shows the message buttons only on the last message; in a First Love chat every message gets them */
+body.fl-on.documentstyle #chat .mes:not(.last_mes) .ch_name .mes_buttons { display: flex !important; }
+body.fl-on #chat .mes .mes_buttons .extraMesButtonsHint, body.fl-on #chat .mes .mes_buttons .mes_edit { opacity: .55; }
+body.fl-on #chat .mes .mes_buttons .mes_button:hover { opacity: 1; }
+/* reactions: tap their bubble, pick one */
+.fl-reacts { display: flex; gap: 4px; justify-content: center; margin: 2px 0 0; }
+.fl-emoji { width: 38px; height: 38px; border-radius: 50%; background: var(--fl-glass-2); font-size: 20px; line-height: 1; transition: transform .12s; }
+.fl-emoji:hover { transform: scale(1.18); } .fl-emoji.on { background: var(--fl-tint); box-shadow: 0 0 0 2px var(--fl-acc); }
+.fl-emoji, .fl-react, .fl-bub.big, .fl-qr { font-family: var(--fl-font), 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; }
+.fl-av-btn { padding: 0; border: none; background: none !important; border-radius: 50%; line-height: 0; cursor: pointer; }
+/* 👤 profile */
+.fl-prof { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 4px 4px; text-align: center; }
+.fl-prof-x { position: absolute; top: 0; right: 0; }
+.fl-prof-pic { width: 128px; height: 128px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--fl-glass-2); box-shadow: 0 0 0 3px var(--fl-tint); font-size: 56px; }
+.fl-prof-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.fl-prof-pic.sprite { width: 150px; height: 220px; border-radius: var(--fl-r); background: transparent; box-shadow: none; }
+.fl-prof-pic.sprite img { object-fit: contain; object-position: 50% 100%; }
+.fl-prof-name { font-family: var(--fl-title-font); font-size: 20px; }
+.fl-prof-app { margin-top: -6px; font-size: 12px; color: var(--fl-dim); }
+.fl-prof-about { margin: 0; font-size: 13px; line-height: 1.5; color: var(--fl-dim); }
+.fl-prof-love { width: 100%; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: var(--fl-r-s); background: var(--fl-glass-2); text-align: left; font-size: 12px; }
+.fl-prof-love > span { font-weight: 700; }
+.fl-prof-love p { margin: 0; } .fl-prof-love .up { color: var(--fl-acc); font-weight: 700; } .fl-prof-love .down { color: #6b7fd7; font-weight: 700; }
+.fl-prof-photos { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.fl-prof-photos span { display: flex; flex-direction: column; gap: 2px; min-height: 64px; padding: 6px; border-radius: 10px; background: var(--fl-glass-2); font-size: 11px; line-height: 1.3; text-align: left; overflow: hidden; }
+.fl-prof-photos i { font-style: normal; font-size: 18px; }
+.fl-prof .fl-plain { width: 100%; }
+/* ---------- 📸 SNS · Fate: a dating app with its own face, whatever look the game wears ----------
+   One idea: the red thread of fate. Thread red on quiet paper; pictures carry the colour. */
+body { --fate-a: #e8173e; --fate-b: #ff6a4d; --fate-ink: #1d1320; --fate-grad: linear-gradient(135deg, var(--fate-b), var(--fate-a)); }
+.fate { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.fate-logo { display: inline-flex; align-items: flex-end; gap: 1px; font-family: var(--fl-font); font-size: 24px; font-weight: 900; letter-spacing: -.05em; line-height: 1; color: var(--fate-a); }
+.fate-logo svg { width: 30px; height: 18px; margin-bottom: 1px; fill: none; stroke: var(--fate-a); stroke-width: 2.2; stroke-linecap: round; }
+.fate-gems { margin-left: 6px; min-height: 28px; padding: 0 10px; border-radius: 999px; background: var(--fl-glass-2); font-family: var(--fl-font); font-size: 13px; font-weight: 700; }
+.fate-nav { display: flex; gap: 2px; border-bottom: 1px solid var(--fl-hair); }
+.fate-nav button { position: relative; flex: 1; min-height: 38px; background: none; font-weight: 700; font-size: 14px; color: var(--fl-dim) !important; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.fate-nav button.on { color: var(--fate-a) !important; border-bottom-color: var(--fate-a); }
+.fate-nav button i { position: absolute; top: 8px; margin-left: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--fate-a); }
+/* pictures */
+.fate-pic { position: relative; overflow: hidden; display: grid; place-items: center; border-radius: 18px; background: linear-gradient(165deg, hsl(var(--h, 350) 78% 82%), hsl(calc(var(--h, 350) + 38) 62% 60%)); color: #fff; }
+.fate-pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.fate-pic > i { font-style: normal; font-size: 96px; line-height: 1; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .18)); font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; }
+.fate-cap { position: absolute; top: 10px; left: 10px; max-width: calc(100% - 20px); padding: 4px 9px; border-radius: 10px; background: rgba(20, 10, 20, .34); font-size: 12px; line-height: 1.35; text-align: left; }
+/* 📷 photos to flip: thin bars on top, the left and right of the picture turn them */
+.fate-bars { position: absolute; top: 7px; left: 10px; right: 10px; z-index: 2; display: flex; gap: 4px; pointer-events: none; }
+.fate-bars > i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .4); }
+.fate-bars > i.on { background: #fff; }
+.fate-pic.flips .fate-cap { top: 18px; }
+.fate-flip { position: absolute; top: 0; z-index: 1; width: 40%; height: 62%; padding: 0; border: 0; background: none; cursor: pointer; }
+.fate-flip.l { left: 0; } .fate-flip.r { right: 0; }
+.fate-info { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 3px; padding: 56px 16px 14px; background: linear-gradient(180deg, transparent, rgba(20, 10, 20, .78)); text-align: left; color: #fff; }
+.fate-info b { font-size: 24px; font-weight: 800; line-height: 1.2; } .fate-info b small { font-size: 18px; font-weight: 500; opacity: .9; }
+.fate-info span { font-size: 12px; opacity: .9; } .fate-info p { margin: 2px 0 0; font-size: 14px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fate-pic.shot { aspect-ratio: 1; padding: 22px 8px 8px; border-radius: 12px; } .fate-pic.shot.wide { aspect-ratio: 16 / 10; border-radius: 14px; padding: 26px 16px 14px; }
+.fate-pic.shot::before { content: '📷'; position: absolute; top: 6px; left: 8px; font-size: 12px; opacity: .85; }
+.fate-pic.shot span { font-size: 12px; line-height: 1.35; text-align: center; text-shadow: 0 1px 6px rgba(0, 0, 0, .25); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; } .fate-pic.shot.wide span { font-size: 14px; }
+.fl-av.fate-av { background: linear-gradient(165deg, hsl(var(--h, 350) 78% 84%), hsl(calc(var(--h, 350) + 38) 62% 66%)); box-shadow: none; }
+.fate-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.fate-tags em { font-style: normal; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, .22); opacity: 1; }
+.fate-tags em.hit { background: #fff; color: var(--fate-a); }
+.fate-prof > .fate-tags em { background: var(--fl-glass-2); } .fate-prof > .fate-tags em.hit { background: var(--fate-a); color: #fff; }
+/* the deck */
+.fate-deck { position: relative; flex: 1; min-height: 280px; }
+.fate-card { position: absolute; inset: 0; display: flex; padding: 0; background: none; box-shadow: none; border-radius: 22px; touch-action: pan-y; user-select: none; cursor: grab; transition: transform .25s cubic-bezier(.2, .9, .3, 1.2); }
+.fate-card > .fate-pic { flex: 1; border-radius: 22px; box-shadow: 0 10px 28px rgba(60, 10, 30, .2); }
+.fate-card.under { transform: translateY(10px) scale(.94); opacity: .55; }
+.fate-card.top::after { position: absolute; top: 18px; padding: 2px 12px; border: 3px solid #fff; border-radius: 10px; color: #fff; font-size: 26px; font-weight: 900; }
+.fate-card.top[data-lean="yes"]::after { content: '♥'; left: 18px; transform: rotate(-12deg); background: var(--fate-a); }
+.fate-card.top[data-lean="no"]::after { content: '✕'; right: 18px; transform: rotate(12deg); background: rgba(20, 10, 20, .6); }
+.fate-fly { position: absolute; z-index: 5; pointer-events: none; transition: transform .38s ease-in, opacity .38s ease-in; }
+.fate-btns { display: flex; justify-content: center; align-items: center; gap: 26px; padding-bottom: 2px; }
+.fate-btns button { width: 58px; height: 58px; border-radius: 50%; background: var(--fl-glass); box-shadow: 0 4px 14px rgba(60, 10, 30, .16); font-size: 22px; font-weight: 800; color: var(--fl-dim) !important; }
+.fate-btns .yes { width: 68px; height: 68px; background: var(--fate-grad); color: #fff !important; font-size: 30px; }
+.fate-btns button:hover { transform: scale(1.08); }
+/* waiting for people */
+.fate-radar { position: relative; flex: 1; min-height: 200px; display: grid; place-items: center; }
+.fate-radar > span:not(.fl-av) { position: absolute; width: 150px; height: 150px; border-radius: 50%; border: 1.5px solid rgba(232, 23, 62, .35) !important; }
+.fate-radar > span:not(.fl-av):nth-child(2) { width: 230px; height: 230px; border-color: rgba(232, 23, 62, .16) !important; }
+.fate-radar.busy > span:not(.fl-av) { animation: fate-ping 1.6s ease-out infinite; } .fate-radar.busy > span:nth-child(2) { animation-delay: .5s; }
+@keyframes fate-ping { from { transform: scale(.45); opacity: 1; } to { transform: scale(1.1); opacity: 0; } }
+.fate-radar .fl-av { box-shadow: 0 0 0 3px var(--fl-glass), 0 0 0 5px var(--fate-a); }
+.fate-lead { margin: 0; text-align: center; font-size: 14px; color: var(--fl-dim); }
+.fate-cta { flex: 1; min-height: 50px; padding: 0 18px; border-radius: 999px; background: var(--fate-grad); color: #fff !important; font-size: 16px; font-weight: 800; box-shadow: 0 8px 20px color-mix(in srgb, var(--fate-a) 32%, transparent); }
+.fate > .fate-cta { flex: none; } .fate-cta small { margin-left: 6px; font-size: 13px; font-weight: 600; opacity: .9; }
+.fate-quiet { min-height: 40px; padding: 0 14px; border-radius: 999px; background: none; font-size: 14px; font-weight: 600; color: var(--fl-dim) !important; }
+.fate-quiet.gift { flex: none; background: var(--fl-glass-2); color: var(--fl-ink) !important; min-height: 50px; }
+.fate-foot { display: flex; gap: 8px; margin: 0 12px 8px; }
+/* it's a match: one thread ties the two faces */
+.fate-match { margin: -6px -14px -14px; padding: 24px 22px; justify-content: center; align-items: center; gap: 10px; background: var(--fate-ink); color: #fff; text-align: center; }
+.fate-pair { display: flex; align-items: center; margin-bottom: 14px; }
+.fate-pair .fl-av { box-shadow: 0 0 0 3px var(--fate-a); }
+.fate-pair svg { width: 96px; height: 34px; margin: 0 -4px; fill: none; stroke: var(--fate-a); stroke-width: 2.4; stroke-linecap: round; }
+.fate-pair path { stroke-dasharray: 1; animation: fate-tie .9s .15s ease-out both; }
+@keyframes fate-tie { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.fate-match h3 { margin: 0; font-family: var(--fl-font); font-size: 34px; font-weight: 900; letter-spacing: -.03em; color: #fff; }
+.fate-match p { font-size: 14px; opacity: .8; }
+.fate-first { max-width: 90%; padding: 9px 14px; border-radius: 4px 18px 18px 18px; background: rgba(255, 255, 255, .1); opacity: 1 !important; text-align: left; }
+.fate-match .fate-cta { flex: none; align-self: stretch; margin-top: 14px; } .fate-match .fate-quiet { color: rgba(255, 255, 255, .7) !important; }
+/* nearby */
+.fate-map { position: relative; flex: none; width: 100%; aspect-ratio: 1; max-height: 100%; margin: auto 0; border-radius: 22px; background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--fate-a) 10%, var(--fl-glass)), var(--fl-glass-2) 72%); overflow: hidden; }
+.fate-map .ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 1px dashed rgba(232, 23, 62, .28) !important; transform: translate(-50%, -50%); }
+.fate-map .r1 { width: 34%; height: 34%; } .fate-map .r2 { width: 64%; height: 64%; } .fate-map .r3 { width: 94%; height: 94%; }
+.fate-map .ring em { position: absolute; top: 4px; left: 50%; transform: translateX(-50%); padding: 0 6px; font-style: normal; font-size: 10px; color: var(--fl-dim); background: var(--fl-glass); border-radius: 999px; }
+.fate-me { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); line-height: 0; } .fate-me .fl-av { box-shadow: 0 0 0 3px var(--fl-glass), 0 0 0 5px var(--fate-a); }
+.fate-dot { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; background: none; }
+.fate-dot i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font-style: normal; font-size: 19px; background: linear-gradient(165deg, hsl(var(--h) 78% 84%), hsl(calc(var(--h) + 38) 62% 66%)); box-shadow: 0 0 0 2px var(--fl-glass), 0 3px 8px rgba(60, 10, 30, .2); }
+.fate-dot.card i { background: var(--fl-glass); color: var(--fl-dim); font-weight: 800; font-size: 15px; width: 28px; height: 28px; }
+.fate-dot.knock i { background: var(--fl-glass); }
+.fate-dot small { padding: 0 6px; border-radius: 999px; background: var(--fl-glass); font-size: 10px; font-weight: 700; white-space: nowrap; }
+/* news */
+.fate-mates { display: flex; gap: 12px; overflow-x: auto; padding: 2px 2px 4px; flex: none; }
+.fate-mates button { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 62px; padding: 0; background: none; }
+.fate-mates .fl-av { box-shadow: 0 0 0 2px var(--fl-glass), 0 0 0 4px var(--fate-a); }
+.fate-mates small { max-width: 100%; font-size: 11px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fate-knock { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: color-mix(in srgb, var(--fate-a) 7%, var(--fl-glass)); text-align: left; }
+.fate-knock > span:not(.fl-av) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.fate-knock b small { font-weight: 500; font-size: 11px; color: var(--fl-dim); } .fate-knock p { font-size: 13px; line-height: 1.4; }
+.fate-knock em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--fate-a); }
+.fate-knock .yes { flex: none; min-height: 34px; padding: 0 14px; border-radius: 999px; background: var(--fate-a); color: #fff !important; font-weight: 700; font-size: 13px; }
+.fate-knock .no { flex: none; width: 30px; height: 30px; border-radius: 50%; background: none; color: var(--fl-dim) !important; }
+.fl-post { display: flex; flex-direction: column; gap: 8px; padding: 12px 2px 14px; border-bottom: 1px solid var(--fl-hair); text-align: left; width: 100%; }
+.fl-post > p { margin: 0; font-size: 14px; line-height: 1.5; }
+.fl-post-head { display: flex; align-items: center; gap: 8px; padding: 0; background: none !important; text-align: left; }
+.fl-post-head span:not(.fl-av) { display: flex; flex-direction: column; line-height: 1.25; }
+.fl-post-head small { font-size: 11px; color: var(--fl-dim); }
+.fate-acts { display: flex; gap: 4px; margin-left: -8px; }
+.fate-acts button { min-height: 30px; padding: 0 8px; border-radius: 999px; background: none; font-size: 13px; color: var(--fl-dim) !important; }
+.fate-acts .fl-like.on { color: var(--fate-a) !important; font-weight: 700; }
+.fl-cmt { margin: 0; font-size: 13px; line-height: 1.4; }
+.fl-cmt-in { padding: 2px 2px 2px 12px; border-radius: 999px; }
+.fl-cmt-in input { min-height: 30px; font-size: 13px; } .fl-cmt-in button { width: 30px; height: 30px; background: var(--fate-a); }
+/* profiles */
+.fate-prof { padding: 0; gap: 10px; align-items: stretch; text-align: left; }
+.fate-pic.hero { flex: none; width: 100%; aspect-ratio: 4 / 5; max-height: 330px; border-radius: 22px; }
+.fate-back { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--fl-glass-2); font-size: 20px; line-height: 1; }
+.fate-back.on-pic { position: absolute; top: 10px; left: 10px; background: rgba(20, 10, 20, .4); color: #fff !important; }
+.fl-prof-name small { font-weight: 500; color: var(--fl-dim); font-size: 14px; }
+.fl-prof-status { margin: 0; font-size: 15px; font-weight: 600; }
+.fate-prof .fl-prof-status { padding: 9px 14px; align-self: flex-start; border-radius: 4px 18px 18px 18px; background: var(--fl-glass-2); }
+.fate-prof .fl-prof-about { font-size: 14px; color: var(--fl-ink); }
+.fl-prof-edit { width: 100%; padding: 8px 12px; border: 1px solid var(--fl-hair) !important; border-radius: var(--fl-r-s); background: var(--fl-glass-2) !important; color: var(--fl-ink); font: inherit; font-size: 13px; text-align: center; resize: none; }
+.fate-prof .fl-prof-edit { text-align: left; }
+.fl-prof .fl-main { width: 100%; }
+.fate-prof .fl-post { border-bottom: none; border-top: 1px solid var(--fl-hair); }
+.fate-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.fate-wallet { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-radius: 16px; background: var(--fl-glass-2); }
+.fate-wallet > b { margin-right: auto; font-size: 18px; }
+.fate-wallet button { display: flex; flex-direction: column; align-items: center; min-height: 40px; padding: 3px 12px; border-radius: 12px; background: var(--fl-glass); font-weight: 700; font-size: 13px; line-height: 1.25; }
+.fate-wallet button small { font-size: 10px; font-weight: 500; color: var(--fl-dim); }
+.fate-line { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 4px; background: none; border-bottom: 1px solid var(--fl-hair) !important; border-radius: 0; text-align: left; }
+.fate-line span { flex: none; font-size: 13px; color: var(--fl-dim); } .fate-line b { flex: 1; min-width: 0; text-align: right; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fate-line i { font-style: normal; color: var(--fl-dim); }
+.fate-sub { display: flex; align-items: center; gap: 10px; } .fate-sub b { font-size: 17px; } .fate-sub small { margin-left: auto; color: var(--fl-dim); }
+.fate-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.fate-chip { min-height: 38px; padding: 0 15px; border-radius: 999px; background: var(--fl-glass-2); box-shadow: inset 0 0 0 1px var(--fl-hair); font-weight: 600; }
+.fate-chip.on { background: var(--fate-a); color: #fff !important; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .fate-radar.busy > span, .fate-pair path { animation: none !important; } .fate-card, .fate-fly { transition: none; } }
+/* a room that lives in an app wears its colours */
+.fl-thread.fl-app-fate { margin: 0 -6px; padding: 8px 6px; border-radius: var(--fl-r-s); background: color-mix(in srgb, var(--fate-a) 5%, transparent); }
+.fl-thread.fl-app-fate .fl-bub.me { background: var(--fate-grad); color: #fff; }
+.fl-thread.fl-app-fate .fl-bub:not(.me):not(.big) { border-radius: 4px 18px 18px 18px; }
+.fl-thread.fl-app-fate::before { content: 'fate'; align-self: center; padding: 1px 11px 3px; border-radius: 999px; background: var(--fate-a); color: #fff; font-size: 12px; font-weight: 900; letter-spacing: -.03em; }
+/* typing boxes inside a round bar: the bar shows the focus, not a square around the text */
+.fl-send input:focus-visible, .fl-own input:focus-visible { outline: none !important; }
+.fl-send:focus-within { box-shadow: inset 0 0 0 1.5px var(--fl-acc); }
+
+/* ═══════════ 깔끔하게 (2026-12-11): one flat sheet, one accent, thin lines instead of boxes ═══════════ */
+body.fl-t-cai {
+    --fl-glass: #ffffff; --fl-glass-2: #f3f6fa;
+    --fl-ink: #1c2430; --fl-dim: #7b8594; --fl-hair: rgba(28, 52, 84, .09);
+    --fl-acc: #2a6fe0; --fl-acc-2: #5b9bff; --fl-tint: #edf3fd; --fl-on: #ffffff;
+    --fl-grad: linear-gradient(#2a6fe0, #2a6fe0);
+    --fl-r: 16px; --fl-r-s: 12px;
+    --fl-shadow: 0 0 0 1px rgba(28, 52, 84, .07), 0 10px 30px rgba(28, 52, 84, .07);
+    --fl-glow: none;
+}
+/* the status line: one quiet row */
+#fl-top { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 18px; margin: 2px 16px 0; padding: 8px 2px; }
+#fl-top .fl-top-row { flex: 0 1 auto; }
+#fl-top .fl-top-l { gap: 2px 14px; font-size: 12.5px; font-weight: 600; }
+#fl-top .fl-gauges { gap: 4px 14px; font-size: 12px; }
+#fl-top .fl-g small { font-weight: 600; }
+#fl-top .fl-gbar { width: 46px; height: 4px; background: var(--fl-glass-2); }
+/* under the reply: the text and the choices as one list */
+.fl-inline { gap: 10px; margin: 18px 0 8px; }
+.fl-inline .fl-choices { gap: 0; border: 1px solid var(--fl-hair); border-radius: var(--fl-r); background: var(--fl-glass); overflow: hidden; }
+.fl-inline .fl-choices > * { border-bottom: 1px solid var(--fl-hair) !important; }
+.fl-inline .fl-choices > :last-child { border-bottom: none !important; }
+.fl-inline .fl-choice { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 12px 18px; border-top: none !important; border-left: none !important; border-right: none !important; border-radius: 0; background: transparent !important; font-size: 14.5px; font-weight: 500; }
+.fl-inline .fl-choice:hover { background: var(--fl-tint) !important; }
+.fl-inline .fl-choice .fl-n { flex: none; width: auto; min-width: 1em; height: auto; margin: 0; background: none; color: var(--fl-dim); font-size: 12px; font-weight: 700; }
+.fl-inline .fl-choice:hover .fl-n { background: none; color: var(--fl-acc); }
+.fl-inline .fl-choices > .fl-own { border: none; border-radius: 0; background: transparent; padding: 7px 8px 7px 18px; }
+.fl-inline .fl-own button { width: 30px; height: 30px; background: var(--fl-glass-2); color: var(--fl-dim) !important; transition: background .15s, color .15s; }
+.fl-inline .fl-own:has(input:not(:placeholder-shown)) button { background: var(--fl-acc); color: var(--fl-on) !important; }
+.fl-inline .fl-choice.world { justify-content: center; min-height: 42px; border-style: none !important; background: var(--fl-glass-2) !important; color: var(--fl-acc) !important; font-size: 13px; font-weight: 600; }
+.fl-inline .fl-choice.world:hover { background: var(--fl-tint) !important; }
+.fl-inline .fl-tcard { gap: 10px; padding: 12px 14px; border-radius: 0; background: var(--fl-tint); box-shadow: none; animation: none; }
+.fl-inline .fl-tcard-head i { font-size: 18px; }
+.fl-inline .fl-tcard .fl-own.text { padding: 3px 3px 3px 14px; border: none; border-radius: 999px; background: var(--fl-glass); }
+.fl-inline .fl-tcard .fl-own.text button { width: 32px; height: 32px; }
+/* the hotbar: a thin line above, smaller icons */
+#fl-dock { margin: 0 14px 6px; }
+#fl-dock .fl-bar { padding: 4px 0 0; border-top: 1px solid var(--fl-hair); border-radius: 0; }
+#fl-dock .fl-btn { min-height: 48px; gap: 1px; border-radius: 12px; }
+#fl-dock .fl-btn i { font-size: 19px; }
+#fl-dock .fl-btn span { font-size: 10.5px; font-weight: 600; }
+#fl-dock .fl-btn:hover i { transform: none; }
+/* who is speaking: their name above their words, no tag, no box */
+#chat p.fl-say { margin: 20px 0 12px; padding: 0; border-radius: 0; background: transparent; }
+#chat .fl-who { position: static; display: block; width: fit-content; margin: 0 0 3px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--fl-acc); font-size: 13px; font-weight: 700; }
+#chat p.fl-say.me { padding: 10px 14px; border-radius: 14px 4px 14px 14px; background: var(--fl-tint); }
+#chat p.fl-say.me .fl-who { margin-left: auto; background: none; box-shadow: none; color: var(--fl-acc) !important; }
+#chat .fl-face { top: 0; background: var(--fl-glass-2); box-shadow: none; }
+
+/* ═══════════ 2026-12-11 ②: lettering, no input box, a game-like status, a route map, people on the sides ═══════════ */
+/* the story in 리디바탕, everything First Love draws in 온글잎 박다현체 (the pixel look keeps its own) */
+body:not(.fl-t-pixel) { --fl-font: var(--fl-ui-font, 'OngleipParkDahyeon'), 'Pretendard Variable', sans-serif; --fl-title-font: var(--fl-ui-font, 'OngleipParkDahyeon'), 'Pretendard Variable', sans-serif; }
+body.fl-on:not(.fl-t-pixel) #chat .mes_text { font-family: var(--fl-body-font, 'RIDIBatang'), 'Noto Serif KR', serif; }
+body.fl-on #chat .mes_text { font-size: calc(var(--fl-chat-size, 15) * 1px); }
+:is(#fl-top, #fl-dock, #fl-sheet, #fl-phone, .fl-inline, #fl-banners, #fl-remote) { font-size: var(--fl-ui-size, 15.5px); }
+#fl-dock .fl-btn span, .fl-tabs button small { font-size: 12px; }
+/* ⌨️ SillyTavern's input folds away; 「직접 쓰기」 under the reply is the way to write */
+/* only the typing box goes: SillyTavern's menu buttons stay, as small round buttons at both ends of a thin row */
+body.fl-noinput #send_form { display: flex !important; align-items: center; justify-content: space-between; min-height: 0 !important; width: 100% !important; box-sizing: border-box; margin: 0 0 8px !important; padding: 0 14px !important; border: none !important; background: transparent !important; box-shadow: none !important; }
+body.fl-noinput #send_form #nonQRFormItems { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 !important; }
+body.fl-noinput #send_textarea { display: none !important; }
+/* the send button stays: with nothing typed it asks for the next reply (or sends what 「직접 쓰기」 left) */
+body.fl-noinput:not([data-generating="true"]) #send_but:not([style*="display: none"]) { display: flex !important; place-items: center; justify-content: center; align-items: center; width: 34px !important; height: 34px !important; border-radius: 50%; background: var(--fl-grad) !important; color: var(--fl-on) !important; opacity: 1 !important; box-shadow: var(--fl-glow); }
+body.fl-noinput :is(#leftSendForm, #rightSendForm) { display: flex !important; align-items: center; gap: 6px; }
+body.fl-noinput :is(#leftSendForm, #rightSendForm) > div:not(#send_but) { place-items: center; justify-content: center; align-items: center; width: 34px !important; height: 34px !important; border-radius: 50%; background: var(--fl-glass) !important; box-shadow: inset 0 0 0 1px var(--fl-hair) !important; color: var(--fl-ink) !important; font-size: 14px !important; opacity: .8 !important; cursor: pointer; transition: opacity .15s, transform .1s; }
+body.fl-noinput :is(#leftSendForm, #rightSendForm) > div:hover { opacity: 1 !important; color: var(--fl-acc) !important; }
+body.fl-noinput #mes_stop:not([style*="display: none"]) { background: var(--fl-acc) !important; color: var(--fl-on) !important; opacity: 1 !important; }
+
+/* the status line on top: pills you notice at a glance */
+#fl-top { margin: 6px 14px 0; padding: 8px 12px; border: 1px solid var(--fl-hair); border-radius: 16px; background: var(--fl-glass) !important; box-shadow: 0 6px 18px rgba(30, 40, 60, .06) !important; }
+#fl-top .fl-top-l { gap: 6px; }
+#fl-top .fl-top-l > span { padding: 2px 10px; border-radius: 999px; background: var(--fl-glass-2); font-size: 14px; font-weight: 600; }
+#fl-top .fl-gauges { gap: 6px 14px; font-size: 13.5px; }
+#fl-top .fl-g small { color: var(--fl-dim); }
+#fl-top .fl-g em { font-weight: 800; }
+#fl-top .fl-gbar { width: 56px; height: 7px; border-radius: 999px; background: var(--fl-glass-2); box-shadow: inset 0 0 0 1px var(--fl-hair); }
+#fl-top .fl-gbar b { border-radius: 999px; }
+
+/* 💎 the status card */
+.fl-scard { display: flex; flex-direction: column; gap: 10px; }
+.fl-shead { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; padding: 14px 16px; border-radius: 18px; background: var(--fl-grad); color: var(--fl-on); }
+.fl-shead > b { font-size: 30px; line-height: 1; } .fl-shead > b small { font-size: 14px; margin-left: 2px; }
+.fl-shead strong { font-size: 22px; letter-spacing: .02em; }
+.fl-shead span { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; opacity: .95; }
+.fl-shead em { font-style: normal; }
+.fl-shead :is(b, strong, small, span, em) { color: inherit !important; }
+.fl-sbars { display: flex; flex-direction: column; gap: 8px; }
+.fl-sbar { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; align-items: baseline; }
+.fl-sbar span { font-weight: 700; } .fl-sbar b { font-size: 18px; } .fl-sbar b small { font-size: 12px; color: var(--fl-dim); font-weight: 500; }
+.fl-sbar i { grid-column: 1 / -1; display: block; height: 10px; border-radius: 999px; background: var(--fl-glass-2); box-shadow: inset 0 0 0 1px var(--fl-hair); overflow: hidden; }
+.fl-sbar s { display: block; height: 100%; border-radius: 999px; background: var(--fl-grad); text-decoration: none; transition: width .5s cubic-bezier(.2, .9, .3, 1); }
+.fl-sbar.low s { background: linear-gradient(90deg, #ff6b6b, #ff9f6b); }
+.fl-sbar.low b { color: #e5484d; }
+.fl-stiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fl-stiles > div { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 14px; background: var(--fl-glass-2); }
+.fl-stiles small { color: var(--fl-dim); font-size: 12.5px; } .fl-stiles b { font-size: 16px; overflow-wrap: anywhere; }
+.fl-sbag { display: flex; flex-wrap: wrap; gap: 6px; }
+.fl-sbag > span { padding: 4px 10px; border-radius: 10px; background: var(--fl-glass-2); font-size: 14px; }
+.fl-sperson { display: flex; align-items: center; gap: 10px; padding: 6px 2px; }
+.fl-sperson > i { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--fl-glass-2); font-style: normal; font-size: 18px; }
+.fl-sperson > span { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.fl-sheart { display: block; height: 6px; border-radius: 999px; background: var(--fl-glass-2); overflow: hidden; }
+.fl-sheart s { display: block; height: 100%; background: linear-gradient(90deg, #ff8fb1, #ff4f7b); text-decoration: none; }
+.fl-sperson > small { flex: none; font-weight: 700; color: var(--fl-acc); }
+#fl-sheet:has(.fl-scard) { animation: fl-pop-sheet .28s cubic-bezier(.2, 1.2, .4, 1); }
+@keyframes fl-pop-sheet { from { opacity: 0; transform: translate(-50%, 16px) scale(.96); } }
+
+/* 🎯 choices: how (an emoji) · words · what it risks */
+.fl-inline .fl-choice .fl-n { font-size: 16px; }
+.fl-inline .fl-choice .fl-ct { flex: 1; min-width: 0; }
+.fl-risk { flex: none; padding: 2px 8px; border-radius: 999px; font-style: normal; font-size: 12px; font-weight: 700; background: var(--fl-glass-2); color: var(--fl-dim); }
+.fl-risk.safe { background: #e7f6ec; color: #2f8a4e; }
+.fl-risk.gamble { background: #fff2dc; color: #b86e00; }
+.fl-risk.cost { background: #fde8ec; color: #c43a5a; }
+body.fl-t-pixel .fl-risk { background: rgba(255, 255, 255, .08); color: var(--fl-acc); }
+.fl-chip.hit { box-shadow: 0 0 0 2px #ffb020 inset; }
+.fl-center-row { justify-content: center; margin-top: 10px; }
+
+/* 🚇 the map as a route map */
+.fl-route { padding: 4px 4px 10px; }
+.fl-route-name { display: flex; align-items: center; gap: 8px; margin: 0 0 8px !important; font-weight: 700; }
+.fl-route-name i { width: 22px; height: 6px; border-radius: 999px; background: var(--fl-acc); }
+.fl-route .fl-line { position: relative; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding-left: 6px; }
+.fl-route .fl-stn { width: 100%; }
+.fl-route .fl-line::before { content: ''; position: absolute; left: 17px; top: 22px; bottom: 22px; width: 6px; border-radius: 999px; background: var(--fl-acc); }
+.fl-stn { position: relative; display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 6px 10px 6px 0; border-radius: 12px; background: transparent; text-align: left; }
+button.fl-stn:hover { background: var(--fl-tint); }
+.fl-stn > i { position: relative; z-index: 1; flex: none; width: 28px; height: 28px; margin-left: -1px; border-radius: 50%; background: var(--fl-glass); border: 5px solid var(--fl-acc); box-sizing: border-box; }
+.fl-stn > span { flex: 1; display: flex; flex-direction: column; } .fl-stn b { font-size: 15.5px; font-weight: 600; }
+.fl-stn > small { color: var(--fl-dim); font-size: 12.5px; }
+.fl-stn.here > i { width: 34px; height: 34px; margin-left: -4px; background: var(--fl-acc); border-color: var(--fl-glass); box-shadow: 0 0 0 3px var(--fl-acc), 0 0 0 9px var(--fl-tint); }
+.fl-stn.here b { font-size: 17px; font-weight: 800; } .fl-stn.here em { font-style: normal; font-size: 12.5px; color: var(--fl-acc); font-weight: 700; }
+
+/* 🖼 the newest reply's people, standing on either side of the chat */
+#fl-stage-l, #fl-stage-r { position: fixed; top: calc(var(--topBarBlockSize, 40px) + 24px); bottom: 24px; z-index: 1; pointer-events: none; display: flex; align-items: center; justify-content: center; animation: fl-stage-in .35s ease-out; }
+#fl-stage-l[hidden], #fl-stage-r[hidden] { display: none; }
+#fl-stage-l img, #fl-stage-r img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 22px; filter: drop-shadow(0 12px 28px rgba(0, 0, 0, .14)); }
+@keyframes fl-stage-in { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { #fl-stage-l, #fl-stage-r, #fl-sheet:has(.fl-scard) { animation: none; } .fl-sbar s { transition: none; } }
+
+/* 🖼 faces out in the margins (wide screens): the page is the whole width, the chat a column in the middle;
+   the faces of a reply sit outside its card — the others on the left, my own character on the right */
+@media (min-width: 1100px) {
+    /* the faces' size (⚙️ 얼굴 그림 크기) decides the margins the column leaves */
+    body.fl-wide { --fl-k: var(--fl-face-k, 1); --fl-col: min(var(--sheldWidth, 50vw), calc(100vw - 120px - 420px * var(--fl-k))); }
+    body.fl-wide #sheld { left: 0 !important; right: auto !important; width: 100vw !important; max-width: 100vw !important; margin: 0 !important; }
+    body.fl-wide.fl-phone-open #sheld { width: calc(100vw - var(--fl-phone-w) - 16px) !important; max-width: none !important; }
+    body.fl-wide.fl-phone-open { --fl-col: min(var(--sheldWidth, 50vw), calc(100vw - var(--fl-phone-w) - 80px - 420px * var(--fl-k))); }
+    body.fl-wide #chat { overflow-x: hidden; }
+    body.fl-wide #chat .mes, body.fl-wide #chat .mes_block, body.fl-wide #chat .mes_text { overflow: visible !important; }
+    body.fl-wide #chat > *, body.fl-wide #fl-top, body.fl-wide #form_sheld { width: var(--fl-col) !important; max-width: none !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box; }
+    body.fl-wide #chat p.fl-say.has-face, body.fl-wide #chat p.fl-say.me.has-face, body.fl-wide #chat p.fl-say:has(.fl-face.sprite) { margin-left: 0; margin-right: 0; min-height: 0; }
+    body.fl-wide #chat p.fl-say.me.has-face { margin-left: auto; }
+    body.fl-wide #chat p.fl-say .fl-face { top: -4px; left: calc(-42px - 100px * var(--fl-k)); right: auto; width: calc(100px * var(--fl-k)); height: calc(100px * var(--fl-k)); font-size: calc(42px * var(--fl-k)); }
+    body.fl-wide #chat p.fl-say .fl-face.sprite { top: -14px; left: calc(-42px - 210px * var(--fl-k)); width: calc(210px * var(--fl-k)); height: calc(315px * var(--fl-k)); }
+    body.fl-wide #chat p.fl-say .fl-face:not(.sprite) { box-shadow: 0 0 0 4px var(--fl-page, #fff), 0 4px 14px rgba(0, 0, 0, .08); }   /* faces of short lines may overlap: a ring keeps them tidy */
+    body.fl-wide #chat p.fl-say.me .fl-face { left: auto; right: calc(-42px - 100px * var(--fl-k)); }
+    body.fl-wide #chat p.fl-say.me .fl-face.sprite { left: auto; right: calc(-42px - 210px * var(--fl-k)); }
+}
+
+/* ✦ a scene break in the story (---) is a small ornament, not a rule across the page */
+body.fl-on:not(.fl-t-pixel) #chat .mes_text hr { position: relative; height: 0; margin: 22px auto; border: none; border-top: 1px solid var(--fl-hair); width: 40%; overflow: visible; }
+body.fl-on:not(.fl-t-pixel) #chat .mes_text hr::after { content: '✦'; position: absolute; left: 50%; top: -0.72em; transform: translateX(-50%); padding: 0 10px; background: #fff; color: var(--fl-acc); font-size: 13px; }
+
+/* 🗺️ the map: a soft ground, one road, a block per street or building, a pin per place, me as the big pin */
+.fl-map { border-radius: 18px; overflow: hidden; background: color-mix(in srgb, var(--fl-acc-2, #8ec5a4) 10%, #f4f1ea); box-shadow: inset 0 0 0 1px var(--fl-hair); }
+.fl-map svg { display: block; width: 100%; height: auto; font-family: var(--fl-font); }
+.fl-map .road { fill: none; stroke: #ffffff; stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; }
+.fl-map .road-in { fill: none; stroke: color-mix(in srgb, var(--fl-ink) 14%, transparent); stroke-width: 2; stroke-dasharray: 8 8; stroke-linecap: round; }
+.fl-map .fl-block rect { fill: var(--fl-glass); stroke: var(--fl-hair); stroke-width: 1.5; filter: drop-shadow(0 4px 8px rgba(40, 30, 20, .08)); }
+.fl-map .fl-block .nm { font-size: 11.5px; font-weight: 700; fill: var(--fl-dim); }
+.fl-map .fl-pin { cursor: pointer; }
+.fl-map .fl-pin circle { fill: var(--fl-glass-2); stroke: var(--fl-acc); stroke-width: 2.5; transition: r .15s; }
+.fl-map .fl-pin .ico { font-size: 13px; text-anchor: middle; dominant-baseline: middle; font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; }
+.fl-map .fl-pin .lb { font-size: 10.5px; text-anchor: middle; fill: var(--fl-ink); }
+.fl-map .fl-pin.on circle { fill: var(--fl-tint); stroke-width: 3.5; }
+.fl-map .fl-pin.here circle { fill: var(--fl-acc); stroke: #ffffff; stroke-width: 4; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--fl-acc) 60%, transparent)); }
+.fl-map .fl-pin.here .lb { font-weight: 800; fill: var(--fl-acc); }
+.fl-mpick { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 12px; border-radius: 16px; background: var(--fl-glass-2); }
+.fl-mpick > i { font-style: normal; font-size: 22px; } .fl-mpick > span { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.fl-mpick small { color: var(--fl-dim); font-size: 12px; } .fl-mpick b { font-size: 15px; overflow-wrap: anywhere; }
+
+.fl-map .grid { fill: none; stroke: color-mix(in srgb, var(--fl-ink) 6%, transparent); stroke-width: 1; }
+.fl-map .park ellipse { fill: color-mix(in srgb, #7cc49a 30%, transparent); }
+.fl-map .park text { font-size: 16px; text-anchor: middle; dominant-baseline: middle; font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; }
+.fl-mpick { position: sticky; bottom: 0; box-shadow: 0 -6px 16px rgba(40, 30, 20, .06); }
+.fl-map { flex: none; }   /* in the phone body (a flex column) the map keeps its full height and the body scrolls */
+/* 💞 relationship card: a heart meter with stage marks, touch so far, the feeling, the last change */
+.fl-heart { position: relative; height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--fl-acc) 12%, transparent); overflow: hidden; }
+.fl-heart > i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--fl-acc) 55%, #fff), var(--fl-acc)); transition: width .5s; }
+.fl-heart > s { position: absolute; top: 1px; bottom: 1px; width: 2px; margin-left: -1px; background: color-mix(in srgb, #fff 80%, transparent); border-radius: 2px; }
+.fl-stage { font-size: 11px; padding: 1px 8px; border-radius: 99px; background: var(--fl-tint); color: var(--fl-acc); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60%; }
+.fl-stage.lover { background: var(--fl-acc); color: #fff; }
+.fl-rel-sub { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.fl-rel-sub small { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
+.fl-touch { display: inline-flex; gap: 1px; flex: none; }
+.fl-touch i { font-style: normal; font-size: 12px; filter: grayscale(1); opacity: .28; }
+.fl-touch i.on { filter: none; opacity: 1; }
+.fl-feel { flex: none; font-size: 11px; padding: 0 6px; border-radius: 99px; background: var(--fl-glass-2); color: var(--fl-ink); }
+.fl-feel.warm { background: color-mix(in srgb, var(--fl-acc) 14%, transparent); color: var(--fl-acc); }
+.fl-rel-more .fl-label { margin: 6px 0 0; font-size: 11px; color: var(--fl-dim); }
+.fl-rel-more .ev { color: var(--fl-ink); }
+.fl-next { color: var(--fl-dim); } .fl-next b { color: var(--fl-acc); }
+.fl-nos { display: flex; flex-wrap: wrap; gap: 4px; } .fl-nos span { font-size: 11.5px; padding: 2px 8px; border-radius: 99px; background: var(--fl-glass-2); }
+.fl-prof-love .fl-heart { margin: 4px 0; }
+/* 🗨️ OOC switch in the 🎬 지시 sheet */
+.fl-ooc { display: flex; align-items: center; gap: 10px; width: 100%; margin: 4px 0 10px; padding: 10px 12px; border-radius: 16px; background: var(--fl-glass-2); text-align: left; }
+.fl-ooc > i { font-style: normal; font-size: 20px; }
+.fl-ooc > span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.fl-ooc small { font-size: 11.5px; color: var(--fl-dim); }
+.fl-ooc .fl-sw { flex: none; width: 40px; height: 24px; border-radius: 99px; background: color-mix(in srgb, var(--fl-ink) 18%, transparent); position: relative; transition: background .2s; }
+.fl-ooc .fl-sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .2s; }
+.fl-ooc.on { background: var(--fl-tint); } .fl-ooc.on b { color: var(--fl-acc); }
+.fl-ooc.on .fl-sw { background: var(--fl-acc); } .fl-ooc.on .fl-sw::after { transform: translateX(16px); }
+.fl-pop.ooc { animation: none; }
+/* 👁 a person kept in the game, or left in the background (설정집) */
+.fl-eye { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--fl-glass-2); font-size: 15px; opacity: .55; }
+.fl-eye.on { background: var(--fl-tint); opacity: 1; }
+.fl-erow.off input { opacity: .45; }
+/* 💭 inner thought: a bubble that pops beside the reply and floats away; or a folded note under it */
+.fl-think { display: flex; flex-direction: column; gap: 2px; align-self: flex-start; max-width: min(320px, 86%); margin: 0 0 8px; padding: 8px 14px; border-radius: 18px 18px 18px 6px; background: var(--fl-glass); box-shadow: var(--fl-shadow), 0 0 0 1px var(--fl-hair); text-align: left; animation: fl-think-in .45s cubic-bezier(.2, 1.5, .4, 1); transform-origin: left bottom; }
+.fl-think small { font-size: 11px; color: var(--fl-acc); }
+.fl-think span { font-size: 13.5px; font-style: italic; }
+.fl-think.bye { animation: fl-think-out .6s forwards; }
+@keyframes fl-think-in { from { opacity: 0; transform: scale(.4) translateY(8px); } }
+@keyframes fl-think-out { to { opacity: 0; transform: translateY(-14px) scale(.9); } }
+.fl-paper { margin: 0 0 10px; padding: 0; border-radius: 6px 16px 16px 16px; background: repeating-linear-gradient(180deg, #fffdf6 0 23px, color-mix(in srgb, var(--fl-acc) 14%, #fffdf6) 23px 24px); box-shadow: 0 3px 10px rgba(80, 50, 30, .1); transform: rotate(-.6deg); }
+.fl-paper summary { list-style: none; cursor: pointer; padding: 10px 14px; font-weight: 700; color: var(--fl-ink); }
+.fl-paper summary::-webkit-details-marker { display: none; }
+.fl-paper summary small { font-weight: 400; color: var(--fl-dim); margin-left: 6px; }
+.fl-paper p { margin: 0; padding: 0 16px 12px; font-style: italic; line-height: 24px; }
+.fl-paper[open] summary small { display: none; }
+/* 💌 stage event card */
+.fl-event { display: flex; flex-direction: column; gap: 8px; margin: 0 0 8px; padding: 14px; border-radius: 18px; background: linear-gradient(135deg, var(--fl-tint), var(--fl-glass)); box-shadow: var(--fl-glow); }
+.fl-ev-head { display: flex; align-items: center; gap: 10px; margin: 0; }
+.fl-ev-head i { font-style: normal; font-size: 26px; animation: fl-bob 2s ease-in-out infinite; }
+.fl-ev-head span { display: flex; flex-direction: column; } .fl-ev-head small { color: var(--fl-acc); font-size: 11.5px; } .fl-ev-head b { font-size: 16px; }
+.fl-ev-sub { margin: 0; font-size: 12.5px; color: var(--fl-dim); }
+.fl-ev-btns { display: flex; gap: 8px; } .fl-ev-btns button { flex: 1; min-height: 40px; border-radius: 14px; background: var(--fl-glass); font-weight: 700; }
+.fl-ev-btns button:first-child { background: var(--fl-grad); color: var(--fl-on) !important; }
+/* 💞 relationship details */
+.fl-inner { font-style: italic; color: var(--fl-ink); }
+.fl-moves { display: flex; flex-wrap: wrap; gap: 4px; } .fl-moves span { font-size: 11px; padding: 1px 7px; border-radius: 99px; background: var(--fl-glass-2); }
+.fl-moves .closer { color: var(--fl-acc); } .fl-moves .back, .fl-moves .crack { color: #6b7fd7; } .fl-moves .clash { color: #d9822b; }
+.fl-rel-more .fl-row { display: flex; gap: 6px; } .fl-rel-more .fl-row .fl-plain { flex: 1; }
+.fl-friend.on { background: var(--fl-tint); color: var(--fl-acc); }
+@media (prefers-reduced-motion: reduce) { .fl-think, .fl-think.bye, .fl-ev-head i { animation: none !important; } }
+/* 💬 every speaker a bubble of their own colour (a hue from the name); my own stays on the right */
+#chat p.fl-say:not(.me) { padding: 10px 14px; border-radius: 4px 16px 16px 16px; background: hsl(var(--fl-say-h, 340) 75% 96%); }
+#chat p.fl-say:not(.me) .fl-who { color: hsl(var(--fl-say-h, 340) 55% 48%) !important; }
+body.fl-t-pixel #chat p.fl-say:not(.me) { border-radius: 4px; }
+.fl-erow .fl-in.aka { flex: 1.2; min-width: 0; font-size: 12px; }
+/* wide screens: the faces outside the column, sized to their own line so neighbours never pile up */
+@media (min-width: 1100px) {
+    body.fl-wide #chat p.fl-say .fl-face.emo { display: none; }   /* no picture: the name's emoji is enough */
+    body.fl-wide #chat p.fl-say.cont .fl-face { display: none; }  /* the same person again: the face is already there */
+    body.fl-wide #chat p.fl-say .fl-face.sprite { top: 0; left: auto; right: calc(100% + 34px); width: auto; height: clamp(120px, calc(100% + 12px), calc(315px * var(--fl-k))); aspect-ratio: 2 / 3; border-radius: 16px; background: transparent; }
+    body.fl-wide #chat p.fl-say.me .fl-face.sprite { right: auto; left: calc(100% + 34px); }
+    body.fl-wide #chat p.fl-say .fl-face.sprite img { transform: none; object-fit: cover; object-position: 50% 0; }
+    body.fl-wide #chat p.fl-say:has(.fl-face.sprite:not(.cont)) { min-height: 120px; }
+}
+/* the reply card fills the column, so the top bar, the HUD, the card and the dock share one width */
+body.fl-on:not(.fl-msgr) #chat .mes { padding-left: 0 !important; padding-right: 0 !important; }
+body.fl-on:not(.fl-msgr) #chat .mes .mes_block { margin: 0 !important; padding: 0 !important; }
+body.fl-on:not(.fl-msgr) #chat .mes:not([is_user="true"]) .mes_text { margin-left: 0 !important; margin-right: 0 !important; }
+/* one flowing column: my messages sit on the right, the message tools float inside the card (no empty row above
+   it), and the chat fades out under the HUD and above the dock instead of being cut off */
+body.fl-on:not(.fl-msgr) #chat .mes[is_user="true"] .mes_text { width: fit-content; max-width: 86%; margin-left: auto !important; margin-right: 0 !important; }
+body.fl-on:not(.fl-msgr) #chat .mes { position: relative; margin-top: 14px !important; }
+body.fl-on:not(.fl-msgr) #chat .mes .ch_name { position: absolute; top: 8px; right: 12px; z-index: 4; width: auto; min-height: 0; pointer-events: none; }
+body.fl-on:not(.fl-msgr) #chat .mes .ch_name .mes_buttons, body.fl-on:not(.fl-msgr) #chat .mes .ch_name .mes_edit_buttons { pointer-events: auto; }
+body.fl-on:not(.fl-msgr) #chat .mes .ch_name .mes_buttons { opacity: 0; transition: opacity .15s; }
+body.fl-on:not(.fl-msgr) #chat .mes:hover .ch_name .mes_buttons, body.fl-on:not(.fl-msgr) #chat .mes .ch_name .mes_buttons:focus-within { opacity: .8; }
+@media (hover: none) { body.fl-on:not(.fl-msgr) #chat .mes .ch_name .mes_buttons { opacity: .55; } }
+body.fl-on:not(.fl-msgr) #chat .mes .mes_text { margin-top: 0 !important; }
+body.fl-on:not(.fl-msgr) #chat { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22px, #000 calc(100% - 30px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 22px, #000 calc(100% - 30px), transparent 100%); }
+/* ✍️ my turn, written where my message will land: a bubble of mine on the right */
+.fl-draft { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px; width: min(86%, 640px); margin: 4px 0 12px auto; padding: 10px 10px 10px 14px; border-radius: 14px 4px 14px 14px; background: var(--fl-tint); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--fl-acc) 28%, transparent); }
+.fl-draft .fl-who { position: static !important; display: block; width: 100%; margin: 0 0 2px; padding: 0 4px 0 0; text-align: right; background: none !important; box-shadow: none !important; color: var(--fl-acc) !important; font-size: 13px; font-weight: 700; }
+.fl-draft textarea { flex: 1; min-width: 0; min-height: 44px; max-height: 320px; resize: none; border: 0 !important; outline: 0; background: transparent !important; box-shadow: none !important; padding: 2px 0; font: inherit; font-family: var(--fl-body-font, inherit); font-size: var(--fl-chat-size, inherit); line-height: 1.7; color: var(--fl-ink); }
+.fl-draft textarea::placeholder { color: color-mix(in srgb, var(--fl-ink) 40%, transparent); }
+.fl-draft button { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--fl-grad); color: var(--fl-on) !important; font-weight: 800; }
+.fl-draft:focus-within { box-shadow: 0 0 0 2px var(--fl-acc); }
+/* 💭 the thought pops out of the face: a little cloud above it, with two dots trailing down to it */
+#chat p.fl-say .fl-think.at-face { position: absolute; z-index: 6; left: -64px; bottom: calc(100% - 4px); top: auto; margin: 0; width: max-content; max-width: 260px; border-radius: 20px; transform-origin: 30px 100%; }
+#chat p.fl-say .fl-think.at-face::before, #chat p.fl-say .fl-think.at-face::after { content: ''; position: absolute; border-radius: 50%; background: inherit; box-shadow: var(--fl-shadow); }
+#chat p.fl-say .fl-think.at-face::before { width: 12px; height: 12px; left: 26px; bottom: -10px; }
+#chat p.fl-say .fl-think.at-face::after { width: 7px; height: 7px; left: 20px; bottom: -20px; }
+@media (min-width: 1100px) {
+    /* out in the margin with the face: over its top corner, inside the margin column */
+    body.fl-wide #chat p.fl-say .fl-think.at-face { left: auto; right: calc(100% + 24px); bottom: auto; top: -34px; max-width: min(260px, calc(50vw - var(--fl-col) / 2 - 40px)); transform-origin: 100% 100%; }
+    body.fl-wide #chat p.fl-say .fl-think.at-face::before { left: auto; right: 34px; }
+    body.fl-wide #chat p.fl-say .fl-think.at-face::after { left: auto; right: 44px; }
+}
+/* ⏰ the next fixed time, in the HUD */
+.fl-plan { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 99px; background: var(--fl-tint); color: var(--fl-acc); font-size: 12.5px; font-weight: 700; white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+#chat .fl-draft .fl-who { flex: 0 0 100%; width: 100%; margin: 0 0 2px; text-align: right; }
+
+/* 🎛 remote: other extensions' buttons beside the chat (icons only; the name shows on hover) */
+#fl-remote { position: fixed; z-index: 2980; display: flex; flex-direction: column; align-items: flex-end; }
+#fl-remote[hidden], #fl-remote [hidden] { display: none !important; }
+#fl-remote .fl-rbtn { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--fl-glass); box-shadow: 0 1px 6px rgba(0, 0, 0, .08); color: var(--fl-dim); font-size: 15px; }
+#fl-remote .fl-rbtn:hover, #fl-remote .fl-rbtn.on { color: var(--fl-acc); }
+#fl-remote .fl-rpanel { position: absolute; right: 0; bottom: calc(100% + 8px); width: 236px; padding: 8px; border-radius: var(--fl-r-s); background: var(--fl-glass); box-shadow: var(--fl-shadow); font-family: var(--fl-ui-font, inherit); color: var(--fl-ink); }
+#fl-remote .fl-rrow { display: grid; grid-template-columns: 38px 1fr; align-items: center; gap: 4px; }
+#fl-remote .fl-rrow + .fl-rrow { margin-top: 5px; }
+#fl-remote .fl-rrow > span { font-size: 12px; color: var(--fl-dim); }
+#fl-remote .fl-rrow .fl-seg button { min-height: 28px; padding: 0 2px; font-size: 12px; }
+/* 🔔 the world's small news: a quieter banner, nothing to press */
+.fl-banner.buzz { cursor: default; padding: 9px 14px; }
+.fl-banner.buzz i { width: 32px; height: 32px; border-radius: 50%; font-size: 17px; background: var(--fl-tint); box-shadow: none; }
+/* 🫧 feelings left by an event, in the opened relation card */
+.fl-marks { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 6px; }
+.fl-marks span { padding: 2px 9px; border-radius: 99px; background: var(--fl-glass-2); font-size: 12px; }
+.fl-marks small { color: var(--fl-dim); font-size: 10.5px; }
+/* 📖 the story's choices folded while a text is open: one quiet line */
+.fl-choice.fold { justify-content: center; color: var(--fl-dim); font-size: 12.5px; }
+/* 📚 OOC presets: folded under the OOC box */
+.fl-oocp { margin: 0 0 8px; }
+.fl-oocp > summary { list-style: none; cursor: pointer; width: fit-content; padding: 4px 10px; border-radius: 999px; font-size: 13px; color: var(--fl-dim); }
+.fl-oocp > summary::-webkit-details-marker { display: none; }
+.fl-oocp[open] > summary { color: var(--fl-acc); }
+.fl-oocp .fl-chips { margin-top: 6px; }
+
+/* 🎬 지시: the extras fold under one line */
+.fl-more { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 40px; padding: 0 12px; border-radius: var(--fl-r-s); background: var(--fl-glass-2); font-weight: 700; font-size: 14px; color: var(--fl-dim) !important; text-align: left; }
+.fl-more b { padding: 1px 8px; border-radius: 999px; background: var(--fl-tint); color: var(--fl-acc); font-size: 12px; }
+.fl-more i { margin-left: auto; font-style: normal; }
+.fl-more.open { color: var(--fl-ink) !important; }
+
+/* ══════════════════════════════════════════════════════════════════
+   v2 · 단정 (2026-12-12 밤)
+   One quiet page: white surfaces, hairlines, one muted colour used only
+   for what is active. No gradients, no glow, no pills around plain text.
+   Everything above stays as the base; this layer is the look.
+   ══════════════════════════════════════════════════════════════════ */
+html body:not(.fl-t-cozy, .fl-t-pixel, .fl-t-cai, .fl-t-mobile) {
+    --fl-glass: #ffffff; --fl-glass-2: #f4f3f2;
+    --fl-ink: #2b2729; --fl-dim: #8f898b; --fl-hair: rgba(43, 39, 41, .09);
+    --fl-acc: #cf5a7c; --fl-acc-2: #cf5a7c; --fl-tint: rgba(207, 90, 124, .08); --fl-on: #ffffff;
+    --fl-grad: linear-gradient(#cf5a7c, #cf5a7c);
+    --fl-r: 14px; --fl-r-s: 10px;
+    --fl-shadow: 0 0 0 1px rgba(43, 39, 41, .07), 0 8px 24px rgba(43, 39, 41, .06);
+    --fl-glow: none;
+    --fl-page: #f6f5f4; --SmartThemeChatTintColor: var(--fl-page); --SmartThemeBlurTintColor: var(--fl-page);
+    --SmartThemeBodyColor: #2b2729; --SmartThemeEmColor: #8f898b;
+}
+html body:not(.fl-t-pixel) { --fl-glow: none; }
+html body:not(.fl-t-pixel) :is(#fl-top, #fl-dock, #fl-sheet, #fl-phone, .fl-inline, #fl-banners, #fl-remote) { letter-spacing: -.01em; }
+
+/* ── top line: one row of plain words ── */
+html body:not(.fl-t-pixel) #fl-top { gap: 2px 16px; margin: 6px 12px 0; padding: 8px 14px; border: none; border-radius: 12px; background: var(--fl-glass) !important; box-shadow: 0 0 0 1px var(--fl-hair) !important; }
+html body:not(.fl-t-pixel) #fl-top .fl-top-l { gap: 0; font-size: 13px; font-weight: 600; }
+html body:not(.fl-t-pixel) #fl-top .fl-top-l > span { padding: 0; border-radius: 0; background: none; font-size: 13px; }
+html body:not(.fl-t-pixel) #fl-top .fl-top-l > span + span::before { content: '·'; margin: 0 8px; color: var(--fl-dim); font-weight: 400; }
+html body:not(.fl-t-pixel) #fl-top .fl-gauges { gap: 2px 14px; font-size: 12.5px; }
+html body:not(.fl-t-pixel) #fl-top .fl-g { gap: 6px; }
+html body:not(.fl-t-pixel) #fl-top .fl-g small { font-size: 11.5px; font-weight: 500; }
+html body:not(.fl-t-pixel) #fl-top .fl-g em { font-weight: 700; font-variant-numeric: tabular-nums; }
+html body:not(.fl-t-pixel) #fl-top .fl-g.who em { color: var(--fl-acc); }
+html body:not(.fl-t-pixel) #fl-top .fl-gbar { width: 40px; height: 3px; background: var(--fl-hair); box-shadow: none; }
+html body:not(.fl-t-pixel) #fl-top .fl-gbar b { background: var(--fl-ink); opacity: .55; }
+html body:not(.fl-t-pixel) .fl-plan { padding: 0; border-radius: 0; background: none; font-size: 12.5px; font-weight: 600; }
+
+/* ── the page and the reply card ── */
+html body:not(.fl-t-pixel) #chat .mes .mes_text { padding: 16px 20px !important; border-radius: 14px; background: var(--fl-glass); box-shadow: 0 0 0 1px var(--fl-hair); }
+html body:not(.fl-t-pixel) #chat .mes[is_user="true"] .mes_text { border-radius: 14px; background: var(--fl-glass-2); box-shadow: none; }
+html body:not(.fl-t-pixel) #chat .mes_text > p { margin-top: 0; margin-bottom: .9em; }
+html body:not(.fl-t-pixel) #chat .mes_text > p:last-child { margin-bottom: 0; }
+html body:not(.fl-t-pixel) #chat .fl-q, html body:not(.fl-t-pixel) #chat .mes_text q { color: color-mix(in srgb, var(--fl-acc) 62%, var(--fl-ink)); }
+
+/* who is speaking: a grey bubble, the name in that person's own quiet colour */
+html body:not(.fl-t-pixel) #chat p.fl-say { margin-top: 14px; margin-bottom: 14px; }
+html body:not(.fl-t-pixel) #chat p.fl-say:not(.me) { padding: 10px 14px 11px; border-radius: 4px 12px 12px 12px; background: var(--fl-glass-2); }
+html body:not(.fl-t-pixel) #chat p.fl-say.me { padding: 10px 14px 11px; border-radius: 12px 4px 12px 12px; background: var(--fl-tint); }
+html body:not(.fl-t-pixel) #chat .fl-who { margin: 0 0 2px; font-size: 12px; font-weight: 700; letter-spacing: 0; }
+html body:not(.fl-t-pixel) #chat p.fl-say:not(.me) .fl-who { color: hsl(var(--fl-say-h, 340) 32% 42%) !important; }
+html body:not(.fl-t-pixel) #chat .fl-face:not(.sprite) { background: var(--fl-glass); box-shadow: 0 0 0 1px var(--fl-hair) !important; }
+
+/* ── choices under the reply: a plain list ── */
+html body:not(.fl-t-pixel) .fl-inline { gap: 8px; margin: 16px 0 4px; }
+html body:not(.fl-t-pixel) .fl-inline .fl-choices { border: none; border-radius: 12px; box-shadow: 0 0 0 1px var(--fl-hair); }
+html body:not(.fl-t-pixel) .fl-inline .fl-choice { min-height: 44px; padding: 10px 16px; font-size: 14px; font-weight: 500; }
+html body:not(.fl-t-pixel) .fl-inline .fl-choice:hover { background: var(--fl-glass-2) !important; }
+html body:not(.fl-t-pixel) .fl-inline .fl-choice .fl-n { font-size: 14px; }
+html body:not(.fl-t-pixel) .fl-inline .fl-choice.world, html body:not(.fl-t-pixel) .fl-inline .fl-choice.fold { min-height: 38px; background: transparent !important; color: var(--fl-dim) !important; font-size: 12.5px; font-weight: 600; }
+html body:not(.fl-t-pixel) .fl-inline .fl-choice.world:hover, html body:not(.fl-t-pixel) .fl-inline .fl-choice.fold:hover { color: var(--fl-acc) !important; }
+html body:not(.fl-t-pixel) .fl-tag { padding: 0 7px; border-radius: 6px; background: var(--fl-glass-2); color: var(--fl-dim); font-size: 11px; font-weight: 600; }
+html body:not(.fl-t-pixel) .fl-inline .fl-tcard { background: var(--fl-glass); }
+html body:not(.fl-t-pixel) .fl-inline .fl-tcard .fl-own.text { background: var(--fl-glass-2); }
+html body:not(.fl-t-pixel) .fl-own button { background: var(--fl-glass-2); color: var(--fl-dim) !important; box-shadow: none; }
+html body:not(.fl-t-pixel) .fl-own:has(input:not(:placeholder-shown)) button { background: var(--fl-acc); color: var(--fl-on) !important; }
+
+/* ── bottom buttons: small, grey until used ── */
+html body:not(.fl-t-pixel) #fl-dock { margin: 0 12px 4px; }
+html body:not(.fl-t-pixel) #fl-dock .fl-bar { display: flex; justify-content: flex-start; gap: 2px; padding: 4px 0 0; border-top: none; }
+html body:not(.fl-t-pixel) #fl-dock .fl-btn { flex: none; flex-direction: row; gap: 5px; min-height: 30px; padding: 0 10px; border-radius: 8px; }
+html body:not(.fl-t-pixel) #fl-dock .fl-btn i { font-size: 14px; line-height: 1; filter: grayscale(.35); }
+html body:not(.fl-t-pixel) #fl-dock .fl-btn span { font-size: 12px; font-weight: 600; }
+html body:not(.fl-t-pixel) #fl-dock .fl-btn:hover, html body:not(.fl-t-pixel) #fl-dock .fl-btn.on { background: var(--fl-glass); box-shadow: 0 0 0 1px var(--fl-hair); }
+html body:not(.fl-t-pixel) #fl-dock .fl-btn.on i { filter: none; }
+html body:not(.fl-t-pixel) #fl-dock .fl-dot { position: static; width: 6px; height: 6px; margin-left: -1px; box-shadow: none; animation: none; }
+
+/* ── shared pieces: chips, switches, cards, sheets ── */
+html body:not(.fl-t-pixel) .fl-chip { min-height: 30px; padding: 0 11px; border-radius: 8px; background: var(--fl-glass-2); font-size: 13px; font-weight: 600; }
+html body:not(.fl-t-pixel) .fl-chip.on { background: var(--fl-ink); color: var(--fl-glass) !important; box-shadow: none; }
+html body:not(.fl-t-pixel) .fl-seg { padding: 3px; border-radius: 10px; background: var(--fl-glass-2); box-shadow: none; }
+html body:not(.fl-t-pixel) .fl-seg button { min-height: 30px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--fl-dim); }
+html body:not(.fl-t-pixel) .fl-seg button.on { background: var(--fl-glass); color: var(--fl-ink) !important; box-shadow: 0 0 0 1px var(--fl-hair), 0 1px 2px rgba(0, 0, 0, .05); }
+html body:not(.fl-t-pixel) .fl-tog.on { box-shadow: none; }
+html body:not(.fl-t-pixel) .fl-card { border-radius: 12px; box-shadow: 0 0 0 1px var(--fl-hair); }
+html body:not(.fl-t-pixel) .fl-card h4 { font-size: 13px; font-weight: 700; }
+html body:not(.fl-t-pixel) .fl-dim, html body:not(.fl-t-pixel) .fl-wait { font-size: 12px; }
+html body:not(.fl-t-pixel) .fl-main { background: var(--fl-ink); color: var(--fl-glass) !important; box-shadow: none; border-radius: 10px; }
+html body:not(.fl-t-pixel) .fl-x { width: 30px; height: 30px; background: transparent; }
+html body:not(.fl-t-pixel) .fl-x:hover { background: var(--fl-glass-2); }
+html body:not(.fl-t-pixel) #fl-sheet { border-radius: 16px; gap: 10px; }
+html body:not(.fl-t-pixel) #fl-sheet h3 { padding-top: 16px; font-size: 16px; }
+html body:not(.fl-t-pixel) .fl-meter { height: 4px; background: var(--fl-hair); box-shadow: none; }
+html body:not(.fl-t-pixel) .fl-meter i { background: var(--fl-ink); opacity: .6; }
+html body:not(.fl-t-pixel) .fl-banner { border-radius: 12px; background: var(--fl-glass); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: var(--fl-shadow); }
+
+/* ── phone ── */
+html body:not(.fl-t-pixel) #fl-phone { border-radius: 16px; box-shadow: var(--fl-shadow); }
+html body:not(.fl-t-pixel) .fl-phead b { font-size: 15px; }
+html body:not(.fl-t-pixel) .fl-tabs { gap: 0; padding: 4px 6px 8px; border-top: 1px solid var(--fl-hair); }
+html body:not(.fl-t-pixel) .fl-tabs button { min-height: 42px; border-radius: 8px; font-size: 16px; filter: grayscale(.5); opacity: .7; }
+html body:not(.fl-t-pixel) .fl-tabs button.on { background: transparent; filter: none; opacity: 1; }
+html body:not(.fl-t-pixel) .fl-tabs button small { font-size: 10.5px; font-weight: 600; }
+html body:not(.fl-t-pixel) .fl-send { border-radius: 12px; }
+html body:not(.fl-t-pixel) .fl-send > button:last-child { box-shadow: none; }
+html body:not(.fl-t-pixel) .fl-bub { border-radius: 14px; }
+html body:not(.fl-t-pixel) .fl-av { box-shadow: none; background: var(--fl-glass-2); }
+
+/* ── SillyTavern's own row under it ── */
+html body:not(.fl-t-pixel) #send_textarea { border-radius: 12px !important; box-shadow: 0 0 0 1px var(--fl-hair) !important; }
+html body:not(.fl-t-pixel) #top-bar { box-shadow: 0 1px 0 var(--fl-hair) !important; border-radius: 0 0 12px 12px; }
+html body:not(.fl-t-pixel) #fl-remote .fl-rbtn { box-shadow: 0 0 0 1px var(--fl-hair); }
+
+/* ── 💎 status: big numbers on a quiet block, thin bars ── */
+html body:not(.fl-t-pixel) .fl-shead { padding: 14px 16px; border-radius: 12px; background: var(--fl-glass-2); color: var(--fl-ink); }
+html body:not(.fl-t-pixel) .fl-shead strong { color: var(--fl-acc) !important; }
+html body:not(.fl-t-pixel) .fl-shead span { font-size: 13px; color: var(--fl-dim) !important; opacity: 1; }
+html body:not(.fl-t-pixel) .fl-sbar b { font-size: 16px; font-variant-numeric: tabular-nums; }
+html body:not(.fl-t-pixel) .fl-sbar i { height: 6px; background: var(--fl-hair); box-shadow: none; }
+html body:not(.fl-t-pixel) .fl-sbar s { background: var(--fl-acc); }
+html body:not(.fl-t-pixel) .fl-sbar.low s { background: #e5484d; }
+html body:not(.fl-t-pixel) .fl-stiles > div { border-radius: 10px; }
+html body:not(.fl-t-pixel) .fl-stiles b { font-size: 14.5px; }
+html body:not(.fl-t-pixel) .fl-sbag > span { padding: 3px 9px; border-radius: 8px; font-size: 13px; }
+html body:not(.fl-t-pixel) .fl-sheart { height: 4px; background: var(--fl-hair); }
+html body:not(.fl-t-pixel) .fl-sheart s { background: var(--fl-acc); }
+
+/* ── ⚙️ settings: titles only until one is opened ── */
+.fl-card > h4[data-act="card"] { display: flex; align-items: center; justify-content: space-between; margin: -14px; padding: 13px 14px; cursor: pointer; user-select: none; }
+.fl-card > h4[data-act="card"] > i { font-style: normal; font-weight: 400; color: var(--fl-dim); }
+.fl-card.open > h4[data-act="card"] { margin-bottom: -4px; }
+html body:not(.fl-t-pixel) .fl-pbody.settings { gap: 6px; }
+html body:not(.fl-t-pixel) .fl-pbody.settings .fl-card { background: var(--fl-glass); }
+html body:not(.fl-t-pixel) .fl-pbody.settings .fl-card:not(.open):hover { background: var(--fl-glass-2); }
+html body:not(.fl-t-pixel) .fl-desc { font-size: 12px; color: var(--fl-dim); }
+
+/* ── phone list: readable small lines ── */
+html body:not(.fl-t-pixel) .fl-row-chat small { font-size: 13px; }
+html body:not(.fl-t-pixel) .fl-row-chat em { font-size: 11.5px; font-variant-numeric: tabular-nums; }
+
+/* ⏰ the fixed time on top opens two small buttons: go now / drop it */
+.fl-plan[data-act] { cursor: pointer; }
+.fl-plan-b { padding: 3px 10px; border-radius: 99px; border: 1px solid var(--fl-hair, rgba(0, 0, 0, .1)); background: var(--fl-glass, #fff); color: var(--fl-acc); font-size: 12px; font-weight: 700; cursor: pointer; }
+.fl-plan-b:hover { background: var(--fl-tint); }
+/* the chat's own scroll bar stays thin and quiet */
+body.fl-on #chat { scrollbar-width: thin; }
+/* a text that arrives while another window (Fling) is open still shows on top of it */
+#fl-banners { z-index: 3550; }
+/* 🖼 그림 card: the file picker looks like the other plain buttons */
+.fl-file { cursor: pointer; white-space: nowrap; }
+.fl-erow > .fl-in { flex: 1; min-width: 0; }
+.fl-erow > .fl-plain { flex: none; min-height: 40px; padding: 0 14px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; }
+
+/* 👥 등장인물: kept out, or the only one */
+.fl-chip.fl-cast.ban { background: rgb(120 120 128 / .18); color: inherit; opacity: .7; text-decoration: line-through; }
+html body .fl-chip.fl-cast.only { background: var(--fl-ink); color: var(--fl-glass) !important; }
+
+/* 📌 고정 작가노트 · 💾 지시 프리셋 */
+.fl-anote { margin: 10px 0 4px; }
+.fl-anote > summary { cursor: pointer; font-weight: 700; padding: 6px 2px; list-style: none; }
+.fl-anote > summary b { margin-left: 6px; font-size: .8em; opacity: .7; }
+.fl-anote textarea { width: 100%; box-sizing: border-box; resize: vertical; margin-top: 4px; }
+.fl-chip.fl-preset { display: inline-flex; align-items: center; gap: 2px; padding: 0 4px 0 12px; }
+.fl-chip.fl-preset > button { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.fl-chip.fl-preset > .fl-x { position: static; width: 22px; height: 22px; font-size: 11px; opacity: .55; }
